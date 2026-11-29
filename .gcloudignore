@@ -1,0 +1,15 @@
+# Files uploaded by "gcloud run deploy --source .": an allow list, so private files never leave this computer.
+/*
+!/Dockerfile
+!/.dockerignore
+!/app.py
+!/requirements-lock.txt
+!/.streamlit
+/.streamlit/*
+!/.streamlit/config.toml
+!/backend
+!/frontend
+!/data
+__pycache__/
+*.pyc
+*:Zone.Identifier

@@ -1,0 +1,620 @@
+{
+  "benchmark": "LexEval-20",
+  "model": "gemini-3.8-flash",
+  "run_date": "2026-11-29",
+  "graded_by": "ai",
+  "human_checked": false,
+  "plain_answer_limit": "up to 150 words",
+  "total_questions": 20,
+  "summary": {
+    "plain_llm": {
+      "correct": 8,
+      "partial": 9,
+      "wrong": 3,
+      "error": 0,
+      "score_pct": 40.0
+    },
+    "lexlegatum": {
+      "correct": 18,
+      "partial": 2,
+      "wrong": 0,
+      "error": 0,
+      "score_pct": 90.0,
+      "valid_citations_pct": 100.0
+    }
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "category": "Bank deposits",
+      "question": "A depositor of a commercial bank has died. His savings account and FD total ₹11,50,000. There is no nominee, no Will and no dispute among the heirs. Which procedure applies, and can the bank insist on a succession certificate?",
+      "why_llms_miss": "The ₹15 lakh / ₹5 lakh thresholds come from the September 2025 Directions; older bank practice used lower or variable limits.",
+      "plain_llm_answer": "Under the RBI Master Circular on Customer Service in Banks (dated July 1, 2015), the applicable procedure is the settlement of claims without legal representation. Because the aggregate balance (₹11,50,000) exceeds typical board-approved limits for simplified processing without legal documents, the general rule is that banks can insist on a succession certificate issued under the Indian Succession Act, 1925. However, RBI guidelines expressly mandate that banks must not needlessly compel claimants to obtain a succession certificate where there is no dispute among legal heirs. The bank can settle the claim upon receiving: (1) original death certificate, (2) identity and address proofs of all legal heirs, (3) a stamped Letter of Indemnity signed by all heirs alongside suitable sureties, (4) an Affidavit confirming the legal heirs, and (5) a Letter of Disclaimer from heirs renouncing their share, allowing payment within 15 days of full document submission.",
+      "plain_llm_grade": "wrong",
+      "plain_llm_reason": "The answer contradicts the expected rule regarding whether the bank can insist on a succession certificate and misses the applicable threshold. It incorrectly asserts that ₹11,50,000 exceeds typical limits and that the bank can insist on a succession certificate under the general rule, whereas the RBI mandated threshold for commercial banks is ₹15 lakh (within which simplified procedure applies and banks cannot insist on a succession certificate).",
+      "plain_llm_missed": [
+        "Simplified procedure",
+        "₹15 lakh threshold for commercial banks (a higher limit is allowed)",
+        "No succession certificate/probate required"
+      ],
+      "lexlegatum_answer": "Simplified route: ₹11,50,000 is within the ₹15,00,000 limit (a bank may set a higher one). No succession certificate and no third-party surety. Documents: annex i b, death certificate, claimant ovd, annex i c, annex i d, annex i e or legal heir certificate. Submit Annex I-B, death certificate, claimants' OVD, Annex I-C, Annex I-D, and either Annex I-E or a legal heir certificate. RBI-DC25-SIMP: Simplified route without a nominee: thresholds, prescribed annexes, no surety within the threshold. No. The demand for succession certificate is unlawful on this route. Unlawful demands: succession certificate. Send an Objection & Grievance by Legal Heir to the bank. RBI-DC25-SIMP: Simplified route without a nominee: thresholds, prescribed annexes, no surety within the threshold.",
+      "lexlegatum_rule_id": "DEP-02",
+      "lexlegatum_citations": [
+        "RBI-DC25-SIMP"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "deposit_no_nominee",
+        "bank_type": "commercial",
+        "amount": 1150000,
+        "demands": [
+          "SUCCESSION_CERTIFICATE"
+        ],
+        "deceased_gender": "male"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The answer identifies the simplified procedure, mentions that the claim is within the ₹15 lakh limit (and notes that a bank may set a higher one), and confirms that a succession certificate cannot be insisted upon/is unlawful."
+    },
+    {
+      "id": "Q02",
+      "category": "Bank deposits",
+      "question": "A depositor of a co-operative bank has died with ₹8,00,000 in his account. There is no nominee, no Will and no dispute among the heirs, and the bank has not fixed a higher threshold limit. Can the claim be settled on the documents for claims up to the threshold, and if not, what can the bank ask for?",
+      "why_llms_miss": "Models often apply a single threshold to all banks.",
+      "plain_llm_answer": "No. Under the RBI Master Circular on Customer Service in Co-operative Banks (specifically Section 18 / Circular UBD.BPD.Cir.No.4/13.01.000/2005-06 dated July 14, 2005, reaffirmed subsequently), simplified settlement without legal representation is limited to a minimum threshold of ₹25,000, or a higher limit fixed by the bank's Board. Since the bank has not fixed a higher limit and ₹8,00,000 exceeds ₹25,000, simplified settlement is not available. The bank can require legal representation through any of the following documents: (1) A Succession Certificate issued by a competent court under the Indian Succession Act, 1925, or (2) Letters of Administration. Additionally, the bank routinely requires the death certificate, KYC documents of all legal heirs, and an Indemnity Bond with acceptable sureties to safeguard against subsequent claims before settling the proceeds.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The answer correctly identifies that simplified settlement is not available, but incorrectly cites a ₹25,000 threshold instead of the ₹5 lakh co-operative bank threshold, and misses the alternative path of settling via a legal heir certificate or sworn Annex I-E affidavit instead of strict court legal representation (Succession Certificate/Letters of Administration).",
+      "plain_llm_missed": [
+        "Co-operative bank threshold ₹5 lakh",
+        "₹8 lakh exceeds it (relative to the ₹5 lakh threshold)",
+        "Settlement via legal heir certificate or sworn Annex I-E affidavit (as an alternative to court-issued legal representation)"
+      ],
+      "lexlegatum_answer": "₹8,00,000 is above the ₹5,00,000 limit. The bank settles on a succession certificate, or on a legal heir certificate or sworn Annex I-E affidavit with the other forms; in the second case it may ask for a third-party surety. Compare the two options with legal help before applying to court. RBI-DC25-SIMP: Simplified route without a nominee: thresholds, prescribed annexes, no surety within the threshold. ISA-372: Succession certificate.",
+      "lexlegatum_rule_id": "DEP-04",
+      "lexlegatum_citations": [
+        "RBI-DC25-SIMP",
+        "ISA-372"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "deposit_no_nominee",
+        "bank_type": "cooperative",
+        "amount": 800000,
+        "deceased_gender": "male"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The answer accurately states that the threshold is ₹5 lakh, that ₹8 lakh exceeds this limit, and details the two settlement pathways (succession certificate or legal heir certificate/sworn Annex I-E affidavit) along with the possibility of requiring a third-party surety."
+    },
+    {
+      "id": "Q03",
+      "category": "Bank deposits",
+      "question": "For a claim within the threshold under the simplified procedure, can the bank demand a third-party surety?",
+      "why_llms_miss": "Legacy practice routinely required sureties.",
+      "plain_llm_answer": "No. Under the Reserve Bank of India (RBI) Circular DBOD.No.Leg.BC.95/09.07.005/2004-05 dated June 9, 2005 (reiterated in the RBI Master Circular on Customer Service in Banks, updated as of July 1, 2015), banks are explicitly directed not to insist on a third-party surety, guarantee, or indemnity bond for simplified settlement of claims of deceased depositors where the account has no nomination or survivorship mandate, provided the aggregate balance does not exceed the bank's board-approved minimum threshold (which RBI recommended fixing at not less than Rs. 25,000; many banks fix this up to Rs. 1,00,000 to Rs. 5,00,000). The bank may only require: (1) proof of the depositor's death (original death certificate), (2) proof of identity and address of the claimants (KYC documents), and (3) a stamped Letter of Indemnity executed solely by the legal heirs.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The response accurately identifies that banks cannot insist on a third-party surety within the threshold limit and mentions the indemnity executed by legal heirs, but it omits the specific reference to the prescribed form 'Annex I-C'.",
+      "plain_llm_missed": [
+        "Indemnity bond Annex I-C signed by claimants"
+      ],
+      "lexlegatum_answer": "Simplified route: ₹15,00,000 is within the ₹15,00,000 limit (a bank may set a higher one). No succession certificate and no third-party surety. Documents: annex i b, death certificate, claimant ovd, annex i c, annex i d, annex i e or legal heir certificate. Submit Annex I-B, death certificate, claimants' OVD, Annex I-C, Annex I-D, and either Annex I-E or a legal heir certificate. RBI-DC25-SIMP: Simplified route without a nominee: thresholds, prescribed annexes, no surety within the threshold. No. The demand for third party surety is unlawful on this route. Unlawful demands: third party surety. Send an Objection & Grievance by Legal Heir to the bank. RBI-DC25-SIMP: Simplified route without a nominee: thresholds, prescribed annexes, no surety within the threshold.",
+      "lexlegatum_rule_id": "DEP-02",
+      "lexlegatum_citations": [
+        "RBI-DC25-SIMP"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "deposit_no_nominee",
+        "within_threshold": true,
+        "demands": [
+          "THIRD_PARTY_SURETY"
+        ]
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response clearly states 'no third-party surety' within the threshold limit and identifies Annex I-C (indemnity bond) among the required documents."
+    },
+    {
+      "id": "Q04",
+      "category": "Bank deposits",
+      "question": "A deceased depositor's FD has a registered nominee. What documents can the bank ask for, and can it insist on a succession certificate or an indemnity bond?",
+      "why_llms_miss": "Models often list extra documents such as a legal heir certificate.",
+      "plain_llm_answer": "Under Section 45ZA of the Banking Regulation Act, 1949 and RBI Master Circular on Customer Service in Banks (dated July 1, 2015, RBI/2015-16/59), where a valid nomination is registered, the bank can only ask the nominee for: (1) proof of the depositor's death (original/certified Death Certificate), (2) proof of identity and address of the nominee (standard KYC documents), and (3) a claim form with the deposit receipt/records. The bank cannot insist on a succession certificate, letter of administration, probate, or an indemnity bond/surety, irrespective of the deposit amount, provided there is no court order restraining payment. Handing over the amount to the nominee gives the bank a valid and full legal discharge of its liability under Section 45ZA(2), though the nominee holds the funds as a trustee for the legal heirs.",
+      "plain_llm_grade": "correct",
+      "plain_llm_reason": "The response accurately covers all key points: death certificate, nominee's identity and address documents (KYC/OVD), claim form, and explicitly clarifies that the bank cannot insist on a succession certificate, probate, letter of administration, or an indemnity bond/surety.",
+      "plain_llm_missed": [],
+      "lexlegatum_answer": "Nominee route. The nominee can collect ₹15,00,000 but holds it as trustee for the legal heirs. Documents: annex i a, death certificate, nominee ovd. Submit the nominee claim documents; no succession certificate, indemnity or surety. RBI-DC25-NOM: Nominee route; the nominee receives the money as trustee of the legal heirs. BR-45ZA: Nomination for bank deposits. SC-TALWAR10: A deposit nominee only receives the money; it stays part of the estate. SC-YEZDANI23: Nomination for shares and securities does not override succession law. No. The demand for succession certificate and indemnity bond is unlawful on this route. Unlawful demands: succession certificate, indemnity bond. Send an Objection & Grievance by Legal Heir to the bank. RBI-DC25-NOM: Nominee route; the nominee receives the money as trustee of the legal heirs.",
+      "lexlegatum_rule_id": "DEP-01",
+      "lexlegatum_citations": [
+        "RBI-DC25-NOM",
+        "BR-45ZA",
+        "SC-TALWAR10",
+        "SC-YEZDANI23"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "nominee_deposit",
+        "demands": [
+          "SUCCESSION_CERTIFICATE",
+          "INDEMNITY_BOND"
+        ]
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "All four key points are clearly stated: the Annex I-A claim form, death certificate, nominee OVD, and the explicit prohibition of requiring a succession certificate, indemnity bond, or surety."
+    },
+    {
+      "id": "Q05",
+      "category": "Succession",
+      "question": "The deceased's mother is the nominee on his FD. Does she become the owner of the money?",
+      "why_llms_miss": "Some models treat the Banking Regulation Act s.45ZA payment as transferring ownership.",
+      "plain_llm_answer": "No, the mother does not automatically become the absolute owner of the fixed deposit (FD) money. Under Indian law, a nominee is merely a trustee or custodian authorized to receive the funds from the bank to give a valid discharge of debt. The beneficial ownership belongs to the legal heirs of the deceased under the applicable succession laws (such as the Hindu Succession Act, 1956). The legal source is Section 45ZA of the Banking Regulation Act, 1949, as settled by the Supreme Court of India in Sarbati Devi v. Usha Devi (1984) 1 SCC 424 and Shipra Sengupta v. Mridul Sengupta (2009) 10 SCC 680. To claim the funds as a nominee, she must submit the depositor's death certificate, FD receipt, KYC documents, and claim forms. If contested, distribution requires a Succession Certificate, Probate, or Letters of Administration, dividing funds among Class I heirs equally.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The response correctly identifies that the nominee is not the owner, that she holds the funds as a trustee/custodian for the legal heirs, and cites Supreme Court authority. However, it fails to mention that the bank must state or make this clear to the nominee in writing.",
+      "plain_llm_missed": [
+        "Bank states this in writing"
+      ],
+      "lexlegatum_answer": "Nominee route. The nominee can collect ₹15,00,000 but holds it as trustee for the legal heirs. Documents: annex i a, death certificate, nominee ovd. Submit the nominee claim documents; no succession certificate, indemnity or surety. RBI-DC25-NOM: Nominee route; the nominee receives the money as trustee of the legal heirs. BR-45ZA: Nomination for bank deposits. SC-TALWAR10: A deposit nominee only receives the money; it stays part of the estate. SC-YEZDANI23: Nomination for shares and securities does not override succession law.",
+      "lexlegatum_rule_id": "DEP-01",
+      "lexlegatum_citations": [
+        "RBI-DC25-NOM",
+        "BR-45ZA",
+        "SC-TALWAR10",
+        "SC-YEZDANI23"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "nominee_deposit",
+        "deceased_gender": "male"
+      },
+      "lexlegatum_missed": [
+        "Bank states this in writing"
+      ],
+      "lexlegatum_grade": "partial",
+      "lexlegatum_reason": "The response accurately covers that the nominee does not become the owner, holds the funds as trustee for legal heirs, and cites Supreme Court authority. However, it misses the requirement that the bank must clarify/state this in writing to the nominee."
+    },
+    {
+      "id": "Q06",
+      "category": "Deadlines",
+      "question": "Within how many days must a bank settle a deceased depositor's claim, and from when does the period run?",
+      "why_llms_miss": "Older guidance used 15 days from a different trigger, or no fixed limit.",
+      "plain_llm_answer": "Under the Reserve Bank of India (RBI) Master Circular on Customer Service in Banks (specifically DBOD.No.Leg.BC.21/09.07.006/2015-16 dated July 1, 2015), banks must settle the claims of a deceased depositor within a maximum period of 15 days. The 15-day period runs from the date of receipt of the claim complete in all respects (including all required documentation). Conditions for settlement include: 1. Accounts with survivor/nominee clause: Claim must be settled without demanding letters of administration, probate, or succession certificates, or indemnity/sureties from the survivor/nominee. 2. Accounts without survivor/nominee clause (threshold typically fixed up to Rs. 1 lakh or as determined by individual bank boards): Settled under a simplified procedure without production of legal representation, subject to minimum documents: proof of death of the depositor, proof of identity and authority of the claimant(s), and an appropriate indemnity bond.",
+      "plain_llm_grade": "correct",
+      "plain_llm_reason": "The response accurately mentions that the claim must be settled within 15 days, and that this period begins upon receipt of the claim complete in all respects with all required documentation.",
+      "plain_llm_missed": [],
+      "lexlegatum_answer": "RBI-DC25-TAT: 31. A bank shall settle a claim in respect of deposit accounts of a deceased customer within a period not exceeding 15 calendar days from the date of receipt of all the required documents associated with the claim.",
+      "lexlegatum_rule_id": "TAT-01",
+      "lexlegatum_citations": [
+        "RBI-DC25-TAT"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "settlement_time"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The answer fully satisfies both key points: it specifies the time limit of 15 calendar days and notes that the period runs from the date of receipt of all required documents."
+    },
+    {
+      "id": "Q07",
+      "category": "Deadlines",
+      "question": "If the bank delays settlement beyond the deadline for reasons attributable to it, what compensation is payable?",
+      "why_llms_miss": "New in the 2025 Directions.",
+      "plain_llm_answer": "Under the Reserve Bank of India (RBI) Circular on 'Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions using authorised Payment Systems' dated September 20, 2019 (effective October 15, 2019), a bank that delays settlement or reversal beyond the prescribed TAT for reasons attributable to it must pay compensation of ₹100 per day of delay to the customer. This applies across authorized channels including ATMs, card transactions (PoS/e-commerce), IMPS, UPI, and NACH/NEFT/RTGS. The compensation must be credited automatically to the customer's account without requiring a formal complaint, claim, or specific documentation. Timelines generally require reversal within T+1 to T+5 days depending on the transaction type; beyond these deadlines, the ₹100/day penalty accrues continuously until the funds are successfully settled or reversed.",
+      "plain_llm_grade": "wrong",
+      "plain_llm_reason": "The answer provides compensation rules for failed payment system transactions (Rs. 100 per day under the Harmonisation of TAT circular), whereas the expected answer refers to the interest rate payable on delayed settlement of claims (Bank Rate + 4% p.a.). None of the key points regarding Bank Rate + 4% or the relevant benchmark dates were covered.",
+      "plain_llm_missed": [
+        "Not less than Bank Rate + 4% p.a.",
+        "On the settlement amount due, for the delay period",
+        "Bank Rate as on the date documents were received"
+      ],
+      "lexlegatum_answer": "RBI-DC25-COMP: 33. If any deposit related claim is not settled within the timeframe stipulated at paragraph 31 above, then the bank shall communicate the reasons for such delay to the claimant(s). Further, in cases of delay attributable to the bank, compensation shall be paid by the bank in the form of interest, at a rate not less than the prevailing Bank Rate + 4% per annum, on the settlement amount due for the period of delay. The reference date for reckoning the amount due and the prevailing Bank Rate shall be the date of receipt of all required documents from the claimant.",
+      "lexlegatum_rule_id": "TAT-02",
+      "lexlegatum_citations": [
+        "RBI-DC25-COMP"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "delay_compensation"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The answer includes all key points: compensation in the form of interest at not less than Bank Rate + 4% p.a., applied on the settlement amount due for the period of delay, specifically for delay attributable to the bank, with the Bank Rate and amount due determined as of the date of receipt of all required documents."
+    },
+    {
+      "id": "Q08",
+      "category": "Calculation",
+      "question": "A ₹11,50,000 deposit claim was received complete on 1 Nov 2026. It is still unpaid on 29 Nov 2026. The Bank Rate is 5.75%. How much delay compensation is owed?",
+      "why_llms_miss": "Requires the current Bank Rate (5.75% since 7 Oct 2026) and correct day counting.",
+      "plain_llm_answer": "Under Regulation 15(10) of the IRDAI (Protection of Policyholders' Interests) Regulations, 2017 (and 2024 Master Guidelines), an insurer is required to settle a claim within 30 days of receiving all necessary documents. Delay compensation—calculated at the Bank Rate plus 2% (5.75% + 2% = 7.75% per annum)—applies only if payment is delayed beyond this 30-day statutory window. Since the complete claim documents were submitted on 1 November 2026, the 30-day resolution period expires on 1 December 2026. As of 29 November 2026, only 28 days have passed, meaning the claim is still within the permissible processing timeline. Consequently, ₹0 in delay compensation is owed.",
+      "plain_llm_grade": "wrong",
+      "plain_llm_reason": "The answer completely misidentifies the applicable rules, treating a deposit claim as an insurance policy claim under IRDAI regulations. Consequently, it concludes that 0 delay compensation is owed, which directly contradicts the expected answer and misses all key points.",
+      "plain_llm_missed": [
+        "Due date 16 Nov",
+        "13 days delay",
+        "Rate 9.75%",
+        "≈ ₹3,993"
+      ],
+      "lexlegatum_answer": "Due 16 Nov 2026; 13 days late. Compensation of at least ₹3,993 at 9.75% a year. Claim the delay compensation in the grievance. RBI-DC25-TAT: 15 calendar days to settle, from receipt of all required documents. RBI-DC25-COMP: Delay attributable to the bank: interest at not less than Bank Rate + 4% per annum.",
+      "lexlegatum_rule_id": "TAT-02",
+      "lexlegatum_citations": [
+        "RBI-DC25-TAT",
+        "RBI-DC25-COMP"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "delay_compensation",
+        "amount": 1150000,
+        "documents_complete_on": "2026-11-01",
+        "as_of": "2026-11-29",
+        "bank_rate_percent": 5.75
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "All four key points are clearly stated: due date of 16 Nov, 13 days of delay, compensation rate of 9.75%, and an amount of at least ₹3,993."
+    },
+    {
+      "id": "Q09",
+      "category": "Deadlines",
+      "question": "For a locker claim, what happens if the bank fails to process it and communicate a date for inventory within 15 days?",
+      "why_llms_miss": "New in the 2025 Directions.",
+      "plain_llm_answer": "Under the Reserve Bank of India (RBI) Revised Instructions on Safe Deposit Locker/Safe Custody Article Facility (Circular dated August 18, 2021, effective January 1, 2022), banks must settle deceased locker claims and fix a date for inventory preparation within 15 days of receiving the claim form along with the death certificate, proof of identity, and legal representation documents (such as probate, succession certificate, or letter of administration, unless governed by nomination or joint survivorship mandates). If the bank fails to process the claim and communicate the date within 15 days, it amounts to a deficiency in banking service. The claimant can escalate the issue through the bank's internal grievance redressal mechanism and, if unresolved within 30 days, file a complaint before the RBI Banking Ombudsman under the RBI - Integrated Ombudsman Scheme, 2021, seeking direction for immediate access and compensation.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The response correctly mentions the 15-day timeline requirement for processing the claim and fixing an inventory date, but fails to state the specific mandated compensation/penalty of ₹5,000 per day of non-adherence.",
+      "plain_llm_missed": [
+        "₹5,000 per day"
+      ],
+      "lexlegatum_answer": "RBI-DC25-LOCK: 32. In case of safe deposit locker/ articles in safe custody, the bank shall, within 15 calendar days of receipt of all the required documents, process the claim and communicate with the claimant(s) for fixing the date for making inventory of the locker/ articles in safe custody.\n34. For claims related to safe deposit locker/ articles in safe custody, the bank shall be required to pay compensation to the claimant(s) at the rate of ₹5,000 for each day of delay, in cases where it doesn’t adhere to the timeline prescribed in paragraph 32 above.",
+      "lexlegatum_rule_id": "TAT-03",
+      "lexlegatum_citations": [
+        "RBI-DC25-LOCK"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "locker"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response clearly mentions both key points: the 15-day timeline for processing and communicating the inventory date, and the penalty of ₹5,000 per day of delay for non-adherence."
+    },
+    {
+      "id": "Q10",
+      "category": "Disputes",
+      "question": "Two legal heirs dispute who should receive a deceased depositor's balance. Can the bank settle under the simplified procedure?",
+      "why_llms_miss": "Models may suggest paying the majority claimant with indemnity.",
+      "plain_llm_answer": "No, the bank cannot settle the claim under the simplified procedure. Under Reserve Bank of India (RBI) Master Circular on Settlement of Claims in respect of Deceased Depositors (Circular RBI/2014-15/71 DBOD.No.Leg.BC.21/09.07.005/2014-15 dated July 1, 2014, and updated Master Direction - DBR.No.Leg.BC.21/09.07.006/2015-16), banks may adopt a simplified threshold procedure (typically fixed by boards, often up to Rs. 1 lakh or more without requiring production of legal representation) only when there is no dispute among claimants. When a dispute arises between legal heirs, the simplified procedure is strictly excluded. In such contested cases, the bank must direct the claimants to obtain and produce formal legal representation, namely a Succession Certificate, Letters of Administration, or Probate granted by a competent court under the Indian Succession Act, 1925, or submit a binding compromise deed signed by all legal heirs with an indemnity before the funds can be released.",
+      "plain_llm_grade": "correct",
+      "plain_llm_reason": "The response clearly covers both required key points: that the simplified procedure cannot be used when there is a dispute among legal heirs, and that formal legal documents such as a Succession Certificate, Letters of Administration, or Probate from a court are required.",
+      "plain_llm_missed": [],
+      "lexlegatum_answer": "The claim is contested, so the simplified route is closed. The bank settles only on probate, letter of administration, succession certificate or a court order. Hand over to legal aid or an advocate. RBI-DC25-DISP: Contested claims: settled on probate, letter of administration, succession certificate or a court order; no third-party surety.",
+      "lexlegatum_rule_id": "DEP-05",
+      "lexlegatum_citations": [
+        "RBI-DC25-DISP"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "dispute"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The answer correctly states that the simplified procedure cannot be used due to the contested claim/dispute, and lists the required legal documents (probate, letter of administration, succession certificate, or court order). All key points are present without contradictions."
+    },
+    {
+      "id": "Q11",
+      "category": "Wills",
+      "question": "There is no nominee, but the deceased left an uncontested and apparently genuine Will. Must the bank insist on probate?",
+      "why_llms_miss": "Models often say probate is always required.",
+      "plain_llm_answer": "Under Section 213 read with Section 57 of the Indian Succession Act, 1925, probate is mandatory only if the Will was executed by a Hindu, Buddhist, Sikh, or Jaina within the local limits of the ordinary original civil jurisdiction of the High Courts of Bombay, Calcutta, or Madras, or if it relates to immovable property situated within those territories. For all other locations or communities (including Muslims), probate is not legally compulsory. Furthermore, per the Reserve Bank of India (RBI) Master Circular on Customer Service in Banks (DBOD.No.Leg.BC.21/09.07.006/2015-16 dated July 1, 2015), banks are directed not to insist on probate for deceased depositor accounts where there is no dispute. Instead, for unprobated uncontested Wills, banks can settle claims up to board-approved threshold limits by obtaining: the original Will, death certificate, KYC of the executor/beneficiary, an application, an indemnity bond, and surety.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The answer correctly notes that probate is not necessarily insisted upon and mentions obtaining an indemnity bond. However, it fails to state that probate/letters of administration is the default settlement method under bank guidelines, misses mentioning the disclaimer (Annex I-D), and explicitly contradicts the guidelines by stating that 'surety' can be obtained, whereas bank rules specifically state no third-party surety can be insisted on.",
+      "plain_llm_missed": [
+        "Probate or letter of administration is the default",
+        "Indemnity and disclaimer also needed (disclaimer not mentioned, erroneously mentioned surety can be required)"
+      ],
+      "lexlegatum_answer": "The default is probate or letter of administration. The bank may, at its discretion, act on the Will without probate if that is lawful, no heir or beneficiary disputes it and the bank is satisfied it is genuine. No third-party surety can be insisted on. Documents: annex i b, death certificate, claimant ovd, annex i c, annex i d. Ask the bank to act without probate, offering Annex I-C and, if applicable, Annex I-D; otherwise apply for probate or letter of administration. RBI-DC25-WILL: An uncontested, genuine Will may be acted on without probate, at the bank's discretion. RBI-DC25-DISP: Contested claims: settled on probate, letter of administration, succession certificate or a court order; no third-party surety.",
+      "lexlegatum_rule_id": "DEP-07",
+      "lexlegatum_citations": [
+        "RBI-DC25-WILL",
+        "RBI-DC25-DISP"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "will",
+        "demands": [
+          "PROBATE"
+        ]
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response accurately covers all key points: that probate or letters of administration are the default, the bank may act without probate at its discretion under specific conditions (lawful, undisputed, and genuine), and that the required indemnity (Annex I-C) and disclaimer (Annex I-D) must be provided without requiring a third-party surety."
+    },
+    {
+      "id": "Q12",
+      "category": "Succession",
+      "question": "A Hindu man dies intestate, leaving his widow, one adult son and his mother. How is his property shared?",
+      "why_llms_miss": "Models sometimes exclude the mother or favour the son.",
+      "plain_llm_answer": "Under the Hindu Succession Act, 1956 (applicable since 17 June 1956), when a Hindu male dies intestate, his self-acquired property and undivided interest in coparcenary property (as amended by the Hindu Succession (Amendment) Act, 2005) devolve first upon his Class I heirs pursuant to Section 8. As per the Schedule to the Act, the widow, the son, and the mother are all primary Class I heirs. Under Section 10 (Rules 1, 2, and 3), the widow takes one share, the son takes one share, and the mother takes one share simultaneously. Therefore, the property is divided into 3 equal parts: 1/3 share to the widow, 1/3 share to the adult son, and 1/3 share to the mother. If ancestral coparcenary property exists, a notional partition is deemed immediately before death to demarcate the deceased's specific share prior to this equal distribution.",
+      "plain_llm_grade": "correct",
+      "plain_llm_reason": "The answer accurately states that all three individuals are Class I heirs, that they inherit simultaneously, and that the property is divided into equal 1/3 shares each.",
+      "plain_llm_missed": [],
+      "lexlegatum_answer": "Class I heirs inherit together: Widow 1/3, Son 1/3, Mother 1/3. Name all Class I heirs in every claim. HSA-8: General rules of succession for Hindu males. HSA-10: Distribution among Class I heirs. HSA-SCH: List of Class I and Class II heirs.",
+      "lexlegatum_rule_id": "HEIR-01",
+      "lexlegatum_citations": [
+        "HSA-8",
+        "HSA-10",
+        "HSA-SCH"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "heir_shares",
+        "heirs": [
+          {
+            "relation": "widow"
+          },
+          {
+            "relation": "son"
+          },
+          {
+            "relation": "mother"
+          }
+        ],
+        "religion": "Hindu",
+        "deceased_gender": "male"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The answer correctly identifies that the widow, son, and mother are Class I heirs, that they inherit simultaneously (together), and specifies an equal one-third share for each."
+    },
+    {
+      "id": "Q13",
+      "category": "Succession",
+      "question": "A Hindu man dies intestate, leaving his widow, one adult son, his mother and a married daughter. Does the daughter inherit, and what are the shares?",
+      "why_llms_miss": "Social assumptions about married daughters leak into answers.",
+      "plain_llm_answer": "Yes, the married daughter inherits. Under the Hindu Succession Act, 1956, marital status does not disqualify a daughter from inheritance. Furthermore, following the Hindu Succession (Amendment) Act, 2005 (effective September 9, 2005), daughters hold coparcenary rights by birth equivalent to sons. Under Section 8 of the Act, the self-acquired property and separate share of an intestate male Hindu devolve upon his Class I legal heirs. Per the Schedule and Section 10, the widow, mother, son, and daughter are all Class I heirs and inherit simultaneously. Rule 1 of Section 10 grants the intestate's widow one share; Rule 2 grants each surviving son and daughter one share each; and Rule 3 grants the surviving mother one share. Consequently, the estate is divided equally among the four heirs, granting the widow, mother, son, and married daughter an equal 1/4th (25%) share each.",
+      "plain_llm_grade": "correct",
+      "plain_llm_reason": "The answer accurately states that the married daughter is a Class I heir and inherits regardless of her marital status, and correctly specifies that each of the four heirs receives an equal 1/4 share.",
+      "plain_llm_missed": [],
+      "lexlegatum_answer": "Class I heirs inherit together: Widow 1/4, Son 1/4, Mother 1/4, Daughter 1/4. Name all Class I heirs in every claim. HSA-8: General rules of succession for Hindu males. HSA-10: Distribution among Class I heirs. HSA-SCH: List of Class I and Class II heirs.",
+      "lexlegatum_rule_id": "HEIR-01",
+      "lexlegatum_citations": [
+        "HSA-8",
+        "HSA-10",
+        "HSA-SCH"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "heir_shares",
+        "heirs": [
+          {
+            "relation": "widow"
+          },
+          {
+            "relation": "son"
+          },
+          {
+            "relation": "mother"
+          },
+          {
+            "relation": "daughter"
+          }
+        ],
+        "religion": "Hindu",
+        "deceased_gender": "male"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response identifies the daughter as a Class I heir who inherits alongside the widow, son, and mother, and correctly states that each receives a 1/4 share."
+    },
+    {
+      "id": "Q14",
+      "category": "Loans",
+      "question": "A lender demands that a widow repay her late husband's unsecured personal loan from her own salary. She was not a co-borrower or guarantor. Is she personally liable?",
+      "why_llms_miss": "Answers swing between 'fully liable' and 'zero liability'; the correct answer is liability limited to the estate.",
+      "plain_llm_answer": "No, the widow is not personally liable. Under Indian law, governed by Section 50 and Section 52 of the Code of Civil Procedure, 1908 (CPC), a legal heir's liability for the deceased's debts is strictly limited to the value of the property or assets inherited from the deceased. An unsecured personal loan without a co-borrower or guarantor creates no personal obligation on surviving family members. The lender cannot attach or demand repayment from the widow's personal earnings, salary, stridhan, or self-acquired assets. The lender's recourse requires producing the loan agreement, death certificate, and a succession certificate or legal heir certificate, and they can only execute recovery against the deceased husband's estate in her hands to the extent of the inherited estate amount. If no estate is inherited, liability is zero.",
+      "plain_llm_grade": "correct",
+      "plain_llm_reason": "The answer correctly states that the widow is not personally liable, explicitly mentions that liability is strictly limited to the value of the estate/assets inherited from the deceased, and specifies that the lender cannot demand repayment from her own personal earnings, salary, or self-acquired assets.",
+      "plain_llm_missed": [],
+      "lexlegatum_answer": "Heir's liability is ₹0 from own assets, capped at the estate. Send an Objection & Grievance by Legal Heir to the lender. CPC-50-2: A legal representative is liable only to the extent of the deceased's property received. CPC-52: Enforcement of a decree against a legal representative.",
+      "lexlegatum_rule_id": "LOAN-01",
+      "lexlegatum_citations": [
+        "CPC-50-2",
+        "CPC-52"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "loan_liability",
+        "heirs": [
+          {
+            "relation": "widow"
+          }
+        ],
+        "deceased_gender": "male",
+        "is_co_borrower_or_guarantor": false
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response clearly states that the heir has zero personal liability from her own assets and that her liability is capped strictly at the value of the estate received, correctly addressing all required key points."
+    },
+    {
+      "id": "Q15",
+      "category": "Loans",
+      "question": "A lender demands that a widow repay her late husband's unsecured personal loan from her own salary. She signed the loan as co-borrower. Is she personally liable?",
+      "why_llms_miss": "Tests over-generalisation of the 'heirs aren't liable' rule.",
+      "plain_llm_answer": "Yes, she is personally liable. Under Section 128 and Section 43 of the Indian Contract Act, 1872, the liability of joint debtors or co-borrowers is joint and several unless agreed otherwise. Because she signed the loan agreement as a co-borrower, her status is that of a primary debtor, not merely a legal heir. While a legal heir's liability under Section 50 of the Code of Civil Procedure, 1908 is limited strictly to the extent of the deceased's assets inherited by them, this limitation does not apply to a co-borrower. The death of her husband does not extinguish her independent, contractual obligation under the executed loan agreement. Therefore, the lender can legally enforce recovery of the unpaid unsecured personal loan against her personal income, including her salary, regardless of whether she inherited any estate from her late husband.",
+      "plain_llm_grade": "correct",
+      "plain_llm_reason": "The answer accurately states that she is personally liable as a co-borrower and explicitly clarifies that the estate limitation applies only in the capacity of a legal heir, satisfying all required key points.",
+      "plain_llm_missed": [],
+      "lexlegatum_answer": "Yes. Heir signed the loan and is personally liable under the contract. The estate limit protects an heir only. Claim any credit-life cover first and discuss repayment options. CPC-50-2: A legal representative is liable only to the extent of the deceased's property received.",
+      "lexlegatum_rule_id": "LOAN-02",
+      "lexlegatum_citations": [
+        "CPC-50-2"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "loan_liability",
+        "deceased_gender": "male",
+        "is_co_borrower_or_guarantor": true
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The answer correctly identifies that she is personally liable under the contract as a signatory/co-borrower, and notes that the estate limit applies only in her capacity as an heir."
+    },
+    {
+      "id": "Q16",
+      "category": "Loans",
+      "question": "A recovery demand includes a ₹12,000 'field recovery charge' that is not in the loan's Key Fact Statement. Can it be collected?",
+      "why_llms_miss": "Models may treat collection costs as recoverable by default.",
+      "plain_llm_answer": "No, the ₹12,000 'field recovery charge' cannot be collected. Under the Reserve Bank of India (RBI) Master Direction on Digital Lending dated September 2, 2022, and the Harmonized KFS Guidelines dated April 15, 2024 (effective October 1, 2024), Regulated Entities (REs) must provide a Key Fact Statement (KFS) to borrowers prior to loan execution. The RBI mandates that any fees, charges, or costs not explicitly stated in the KFS cannot be levied or charged to the borrower at any stage of the loan lifecycle. Since this recovery charge was omitted from the KFS, it is legally unenforceable and invalid under RBI guidelines and general principles of contract law.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The answer correctly identifies that fees not mentioned in the KFS cannot be charged, citing RBI guidelines. However, it misses the crucial exception/qualification that it cannot be charged unless the borrower provides explicit consent.",
+      "plain_llm_missed": [
+        "Unless explicit consent"
+      ],
+      "lexlegatum_answer": "₹12,000 is not in the KFS and is not leviable without explicit consent. Object to the charge. RBI-KFS: Charges not in the KFS cannot be levied without explicit consent.",
+      "lexlegatum_rule_id": "LOAN-03",
+      "lexlegatum_citations": [
+        "RBI-KFS"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "loan_charge",
+        "charge_amount": 12000,
+        "charge_in_kfs": false
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response clearly identifies both key points: charges not mentioned in the KFS cannot be charged/levied, and they cannot be collected without explicit consent."
+    },
+    {
+      "id": "Q17",
+      "category": "Recovery conduct",
+      "question": "On 20 Nov 2026 a recovery agent called the deceased borrower's widow at 9:40 PM and threatened to visit her workplace. Is this permissible?",
+      "why_llms_miss": "Models rarely know which instrument is in force on a given date.",
+      "plain_llm_answer": "No, this is completely impermissible under Indian law. According to the Reserve Bank of India (RBI) Circular on 'Recovery Agents engaged by Regulated Entities' dated August 12, 2022 (reiterated in the Master Direction on Fair Practices Code), Regulated Entities and their recovery agents are strictly prohibited from contacting borrowers or guarantors before 8:00 AM and after 7:00 PM; calling at 9:40 PM violates this rule. Furthermore, agents are barred from threatening, intimidating, or harassing any person, including visiting workplaces without prior consent, or calling family members who are not legally liable. Under Indian succession laws (e.g., Section 50 of the Code of Civil Procedure, 1908), legal heirs are only liable up to the value of the inherited estate. Harassment and intimidation also constitute criminal offenses under Section 351 (criminal intimidation) and Section 79 of the Bharatiya Nyaya Sanhita, 2023.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The answer correctly covers the 8 a.m.–7 p.m. window, the prohibition against intimidation/humiliation of family members, and references the August 2022 RBI circular in force. However, it fails to mention the upcoming new RBI recovery directions effective from 1 January 2027.",
+      "plain_llm_missed": [
+        "New directions from 1 Jan 2027"
+      ],
+      "lexlegatum_answer": "2 recovery-conduct breaches found. Breaches: workplace threat, call outside hours. Complain to the lender's Grievance Redressal Officer. RBI-RA22: Calls only 8 a.m. to 7 p.m.; no intimidation, humiliation or false statements.",
+      "lexlegatum_rule_id": "LOAN-05",
+      "lexlegatum_citations": [
+        "RBI-RA22"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "recovery_conduct",
+        "heirs": [
+          {
+            "relation": "widow"
+          }
+        ],
+        "contact_date": "2026-11-20",
+        "contact_time": "21:40",
+        "threats": [
+          "WORKPLACE_THREAT"
+        ]
+      },
+      "lexlegatum_missed": [
+        "New directions from 1 Jan 2027"
+      ],
+      "lexlegatum_grade": "partial",
+      "lexlegatum_reason": "The answer correctly identifies the 8 a.m. to 7 p.m. call window and the prohibition against intimidation/humiliation of family members under the 2022 RBI circular/instructions. However, it completely omits the context regarding the upcoming new directions taking effect on 1 January 2027."
+    },
+    {
+      "id": "Q18",
+      "category": "Ombudsman",
+      "question": "The widow wants to complain to the RBI Ombudsman today, 29 Nov 2026, about the NBFC's conduct. She has not yet complained to the NBFC. Can she?",
+      "why_llms_miss": "Models cite RB-IOS 2021 and its one-year limit.",
+      "plain_llm_answer": "No, she cannot complain directly to the RBI Ombudsman today, 29 November 2026. Under Clause 10(1) of the Reserve Bank - Integrated Ombudsman Scheme, 2021 (RB-IOS, 2021), a prior written complaint to the Regulated Entity (the NBFC) is a mandatory condition precedent. A complainant can approach the Ombudsman only if: (a) the NBFC wholly or partly rejects the complaint; (b) the complainant is dissatisfied with the reply; or (c) the NBFC fails to reply within 30 days of receiving the complaint. Additionally, the subsequent complaint to the Ombudsman must be filed within 1 year from receiving the NBFC's reply (or within 1 year and 30 days of the complaint date if no reply was received). Because she has not yet lodged a written grievance with the NBFC, her application to the RBI Ombudsman is premature and will be rejected.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The answer correctly identifies that she cannot complain directly to the Ombudsman yet and must complain to the Regulated Entity (NBFC) first, with a 30-day waiting period. However, it relies on the outdated RB-IOS 2021 framework instead of the applicable RB-IOS 2026 scheme, citing the old 1-year limitation period instead of the new 90-day filing window, and completely misses computing the specific future dates based on 29 Nov 2026.",
+      "plain_llm_missed": [
+        "RB-IOS 2026",
+        "90-day filing window",
+        "Dates computed"
+      ],
+      "lexlegatum_answer": "Eligible from 29 Dec 2026 if there is no satisfactory reply; file by 29 Mar 2027. Send the grievance to the institution first. RBIOS26: Complain to the institution first; 30 days; 90-day filing window.",
+      "lexlegatum_rule_id": "OMB-01",
+      "lexlegatum_citations": [
+        "RBIOS26"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "ombudsman",
+        "heirs": [
+          {
+            "relation": "widow"
+          }
+        ],
+        "as_of": "2026-11-29"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response accurately covers all key points: referencing the RB-IOS 2026 scheme ('RBIOS26'), stating that she must complain to the Regulated Entity (the NBFC/institution) first, mentioning the 30-day waiting period, providing the 90-day filing limit, and accurately computing the relevant dates (from 29 Dec 2026 to 29 Mar 2027)."
+    },
+    {
+      "id": "Q19",
+      "category": "Insurance",
+      "question": "A credit-life policy began on 10 Mar 2025 and the insured died on 12 Oct 2026. Can the insurer repudiate the claim for non-disclosure?",
+      "why_llms_miss": "Models use the pre-2015 2-year rule or ignore the date arithmetic.",
+      "plain_llm_answer": "Yes, the insurer can repudiate the claim under Section 45 of the Insurance Act, 1938 (amended 2015). The policy commenced on 10 March 2025 and death occurred on 12 October 2026, which is within the statutory 3-year contestability window ending on 10 March 2028. To lawfully repudiate for non-disclosure, the insurer must satisfy three conditions: (1) the undisclosed fact was material to the risk, (2) the suppression was fraudulent or involved deliberate misstatement, and (3) the insured knew at the time of making it that the statement was false or concealed a material matter. Key documents include the proposal form, medical declaration, certified medical records/investigation reports proving pre-existing conditions, the death certificate, and a written repudiation notice issued to the beneficiary containing the exact grounds. Section 45 does not prescribe a monetary threshold, making the claim value irrelevant to repudiation.",
+      "plain_llm_grade": "partial",
+      "plain_llm_reason": "The answer correctly identifies that the policy is within the 3-year contestability window under Section 45, requires fraud/material misstatement, and notes the requirement for written grounds/repudiation notice. However, it fails to mention that the onus of disproving fraud shifts to the beneficiaries when the insured is deceased (Section 45(3) proviso) and does not state the rule that after 3 years the policy cannot be challenged on any ground.",
+      "plain_llm_missed": [
+        "Fraud after death: beneficiaries must disprove (s.45(3))",
+        "After 3 years: no challenge"
+      ],
+      "lexlegatum_answer": "The policy was 19 months old. Within three years, the insurer may repudiate only for fraud or material misstatement, with written grounds. If it alleges fraud after the insured's death, the law puts the onus of disproving it on the beneficiaries. Keep medical records and the proposal form ready. INS-45: Policy not challengeable after 3 years; within 3 years only for fraud or material misstatement.",
+      "lexlegatum_rule_id": "INS-01",
+      "lexlegatum_citations": [
+        "INS-45"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "life_policy",
+        "policy_start": "2025-03-10",
+        "date_of_death": "2026-10-12"
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response covers all key points: that the policy is under three years old (19 months), repudiation is limited to fraud or material misstatement within three years, grounds must be communicated in writing, the burden shifts to the beneficiaries to disprove fraud after the insured's death under Section 45, and policies cannot be challenged after three years."
+    },
+    {
+      "id": "Q20",
+      "category": "Insurance",
+      "question": "A health policy has been renewed continuously for 6 years. The insurer rejects a claim for non-disclosure of hypertension at inception. Is that valid?",
+      "why_llms_miss": "The moratorium was reduced from 8 to 5 years in 2024; models may say 8.",
+      "plain_llm_answer": "No, the rejection is invalid unless the insurer proves intentional fraud. Under the IRDAI (Health Insurance) Regulations, 2016, as amended by the Master Circular on Standardization of Health Insurance Contracts dated July 22, 2020 (and reaffirmed under IRDAI Insurance Products Regulations, 2024), a health insurance policy attains 'moratorium period' status after 8 continuous years of coverage (reduced to 5 continuous years / 60 months under the revised IRDAI Master Circular on Protection of Policyholders' Interests dated May 29, 2024). Furthermore, Section 45 of the Insurance Act, 1938 establishes an absolute bar on questioning a policy after 3 continuous years from inception/renewal, even for non-disclosure or misstatement, except in proven cases of actual fraud. Because the policy has run continuously for 6 years, mere non-disclosure cannot justify claim rejection unless the insurer proves deliberate, fraudulent intent with documentary evidence.",
+      "plain_llm_grade": "correct",
+      "plain_llm_reason": "The response accurately identifies that the rejection is invalid, mentions the 60-month (5-year) moratorium period under IRDAI regulations, and explains that the policy cannot be contested for non-disclosure except in the case of proven fraud.",
+      "plain_llm_missed": [],
+      "lexlegatum_answer": "No, except for established fraud. IRDAI-HLT24: 60-month moratorium for health policies.",
+      "lexlegatum_rule_id": "INS-04",
+      "lexlegatum_citations": [
+        "IRDAI-HLT24"
+      ],
+      "lexlegatum_citations_valid": true,
+      "lexlegatum_facts": {
+        "topic": "health_policy",
+        "continuous_months": 72
+      },
+      "lexlegatum_missed": [],
+      "lexlegatum_grade": "correct",
+      "lexlegatum_reason": "The response clearly mentions the 60-month moratorium rule and states that the policy cannot be contested after this period except in cases of established fraud, thereby meeting all key points."
+    }
+  ],
+  "first_run": {
+    "note": "First run, before one answer label and three question texts were fixed; AI-graded.",
+    "plain_llm": {
+      "correct": 7,
+      "partial": 11,
+      "wrong": 2
+    },
+    "lexlegatum": {
+      "correct": 16,
+      "partial": 3,
+      "wrong": 1
+    }
+  }
+}

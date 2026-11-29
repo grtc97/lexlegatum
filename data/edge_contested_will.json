@@ -1,0 +1,25 @@
+{
+  "case_id": "edge-contested-will",
+  "title": "Contested Will",
+  "disclaimer": "SAMPLE - FICTIONAL",
+  "as_of_date": "2026-11-29",
+  "deceased": {
+    "name": "Madhav Shankar Kulkarni", "dob": "1960-02-03", "pan": "ABCPK1234F",
+    "date_of_death": "2026-09-15", "religion": "Hindu", "gender": "male",
+    "place_of_death": "Pune", "will": "contested"
+  },
+  "heirs": [
+    {"name": "Leela", "relation": "widow", "age": 61},
+    {"name": "Nikhil", "relation": "son", "age": 34}
+  ],
+  "dispute_among_heirs": true,
+  "dispute_note": "Registered Will contested by the deceased's brother.",
+  "accounts": [
+    {
+      "account_id": "W", "bank_name": "Bharat Commercial Bank", "bank_type": "commercial",
+      "amount": 2400000, "nominee": null, "name_on_record": "MADHAV SHANKAR KULKARNI",
+      "pan_on_record": "ABCPK1234F", "dob_on_record": "1960-02-03", "claim": null
+    }
+  ],
+  "loan": null
+}

@@ -1,0 +1,16 @@
+claim_id,bank_name,bank_type,claim_type,amount_inr,docs_complete_on,settled_on,delay_attributable_to_bank,grievance_on
+PI-001,Bharat Commercial Bank,commercial,deposit,1150000,2026-11-01,,true,2026-11-29
+PI-002,Bharat Commercial Bank,commercial,deposit,300000,2026-11-20,,true,
+PI-003,Sahyadri Commercial Bank,commercial,deposit,875000,2026-10-12,,true,2026-11-10
+PI-004,Sahyadri Commercial Bank,commercial,deposit,420000,2026-10-15,2026-10-27,true,
+PI-005,Konkan Co-operative Bank,cooperative,deposit,350000,2026-10-20,,true,2026-11-12
+PI-006,Konkan Co-operative Bank,cooperative,deposit,180000,2026-11-18,,true,
+PI-007,Narmada Commercial Bank,commercial,deposit,1425000,2026-10-08,,true,2026-11-05
+PI-008,Narmada Commercial Bank,commercial,deposit,640000,2026-10-25,2026-11-16,true,
+PI-009,Godavari Co-operative Bank,cooperative,deposit,475000,2026-10-28,,false,
+PI-010,Godavari Co-operative Bank,cooperative,deposit,95000,2026-11-10,2026-11-21,true,
+PI-011,Deccan Commercial Bank,commercial,deposit,990000,2026-11-05,,true,2026-11-25
+PI-012,Deccan Commercial Bank,commercial,deposit,260000,2026-11-22,,true,
+PI-013,Deccan Commercial Bank,commercial,deposit,730000,2026-10-18,2026-10-30,true,
+PI-014,Bharat Commercial Bank,commercial,locker,0,2026-10-30,,true,2026-11-20
+PI-015,Narmada Commercial Bank,commercial,locker,0,2026-11-05,,true,2026-11-24

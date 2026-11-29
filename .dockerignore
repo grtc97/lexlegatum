@@ -1,0 +1,16 @@
+# The Dockerfile copies named folders only; this keeps private and bulky files out of the build context.
+.git
+.env
+.streamlit/secrets.toml
+notes
+logs
+tests
+scripts
+*.zip
+*.docx
+CLAUDE.md
+architecture.md
+documentation.md
+**/__pycache__
+**/*.pyc
+**/*:Zone.Identifier

@@ -1,0 +1,452 @@
+[
+  {
+    "case_id": "golden-deshmukh",
+    "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+    "model": "gemini-3.8-flash",
+    "status": "done",
+    "question": "Did you sign as a co-borrower or guarantor on the loan?",
+    "co_borrower": false,
+    "final": "Your husband's bank accounts inherit equally among Sunita, Aditya, and Kusum in one-third shares each. Bharat Commercial Bank must settle Account A under the simplified procedure without requiring a succession certificate or surety, and it is 13 days overdue, owing delay compensation of at least ₹3,993. On the loan demand, Sunita's liability is ₹0 from own assets, capped at the estate, an unlisted ₹12,000 fee is not leviable, four recovery conduct breaches occurred, and the insurance card has the details on credit-life coverage. We have prepared four letters: the bank grievance, the lender grievance, the insurer intimation, and a same-person affidavit. You should send the insurance intimation immediately for settlement by 14 Dec 2026 (or 13 Jan 2027 if investigated), and dispatch the bank and lender grievances now. If you do not receive a satisfactory response from the lenders, you become eligible to approach the RBI Ombudsman from 29 Dec 2026 until 29 Mar 2027.",
+    "final_checked": true,
+    "steps": [
+      {
+        "tool": "get_case_overview",
+        "args": {},
+        "reason": "Get case overview to identify accounts, loans, and heirs.",
+        "result": "Rajeshwar Vinayak Deshmukh, died 12 Oct 2026, Hindu, Will: none. Heirs: Sunita (widow, 46), Aditya (son, 22), Kusum (mother, 74). Accounts: A: ₹11,50,000 at Bharat Commercial Bank, nominee none; B: ₹3,00,000 at Bharat Commercial Bank, nominee Kusum. Loan: FinTrust Digital NBFC demands ₹1,92,400 from Sunita. Not known yet: whether Sunita signed the loan.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_identity",
+        "args": {},
+        "reason": "Verify bank records match the deceased's identity.",
+        "result": "Account A: Same person, spelling variant Account B: Same person, spelling variant",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "route_account",
+        "args": {
+          "account_id": "A"
+        },
+        "reason": "Determine legal procedure for account A.",
+        "result": "Simplified route: ₹11,50,000 is within the ₹15,00,000 limit (a bank may set a higher one). No succession certificate and no third-party surety.",
+        "citation_ids": [
+          "RBI-DC25-SIMP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "route_account",
+        "args": {
+          "account_id": "B"
+        },
+        "reason": "Determine legal procedure for account B.",
+        "result": "Nominee route. Kusum can collect ₹3,00,000 but holds it as trustee for the legal heirs.",
+        "citation_ids": [
+          "RBI-DC25-NOM",
+          "BR-45ZA",
+          "SC-TALWAR10",
+          "SC-YEZDANI23"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "heir_shares",
+        "args": {},
+        "reason": "Determine inheritance shares among heirs.",
+        "result": "Class I heirs inherit together: Sunita 1/3, Aditya 1/3, Kusum 1/3.",
+        "citation_ids": [
+          "HSA-8",
+          "HSA-10",
+          "HSA-SCH"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "ask_family",
+        "args": {
+          "fact": "co_borrower",
+          "question": "Did you sign as a co-borrower or guarantor on the loan?"
+        },
+        "reason": "Ascertain whether Sunita co-signed the loan.",
+        "result": "Did you sign as a co-borrower or guarantor on the loan?",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_recovery_conduct",
+        "args": {},
+        "reason": "Review lender conduct for harassment or regulatory breaches.",
+        "result": "Needed first: did Sunita sign the loan? Use ask_family (co_borrower).",
+        "citation_ids": [],
+        "ok": false
+      },
+      {
+        "tool": "check_insurance",
+        "args": {},
+        "reason": "Check credit-life insurance coverage on the loan.",
+        "result": "₹1,68,000 is to be claimed from Suraksha Life under GCPP-992104. Demanding it from the family is unfair while cover exists. The policy was 19 months old. Within three years, the insurer may repudiate only for fraud or material misstatement, with written grounds. If it alleges fraud after the insured's death, the law puts the onus of disproving it on the beneficiaries. By 14 Dec 2026, or 13 Jan 2027 if an investigation is needed.",
+        "citation_ids": [
+          "RBI-KFS",
+          "IRDAI-PPI24",
+          "INS-45"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "family_answer",
+        "args": {},
+        "reason": "",
+        "result": "No, did not sign the loan",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_demands",
+        "args": {
+          "account_id": "A"
+        },
+        "reason": "Check if bank document demands on account A are lawful.",
+        "result": "No. The demand for succession certificate and third party surety is unlawful on this route.",
+        "citation_ids": [
+          "RBI-DC25-SIMP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_demands",
+        "args": {
+          "account_id": "B"
+        },
+        "reason": "Check if bank document demands on account B are lawful.",
+        "result": "No unlawful demand found.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_deadline",
+        "args": {
+          "account_id": "A"
+        },
+        "reason": "Check bank settlement deadline and delay penalties for account A.",
+        "result": "Due 16 Nov 2026; 13 days late. Compensation of at least ₹3,993 at 9.75% a year.",
+        "citation_ids": [
+          "RBI-DC25-TAT",
+          "RBI-DC25-COMP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_deadline",
+        "args": {
+          "account_id": "B"
+        },
+        "reason": "Check bank settlement deadline for account B.",
+        "result": "No complete claim has been filed yet.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "audit_loan",
+        "args": {},
+        "reason": "Audit the charges and family liability on the loan demand.",
+        "result": "Sunita's liability is ₹0 from own assets, capped at the estate. Up to ₹12,400 is payable only from the estate. ₹12,000 is not in the KFS and is not leviable without explicit consent. ₹1,68,000 is to be claimed from Suraksha Life under GCPP-992104. Demanding it from the family is unfair while cover exists.",
+        "citation_ids": [
+          "CPC-50-2",
+          "CPC-52",
+          "RBI-KFS",
+          "IRDAI-PPI24"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_recovery_conduct",
+        "args": {},
+        "reason": "Check recovery conduct now that co_borrower fact is known.",
+        "result": "4 recovery-conduct breaches found.",
+        "citation_ids": [
+          "RBI-RA22"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "ombudsman_dates",
+        "args": {},
+        "reason": "Determine dates when family can escalate to RBI Ombudsman.",
+        "result": "Eligible from 29 Dec 2026 if there is no satisfactory reply; file by 29 Mar 2027.",
+        "citation_ids": [
+          "RBIOS26"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_readiness",
+        "args": {},
+        "reason": "Check claim readiness scores before and after letters.",
+        "result": "Readiness now 60, after the letters 95.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "draft_letters",
+        "args": {},
+        "reason": "Draft required letters for bank, NBFC, and insurance.",
+        "result": "Prepared: Bank grievance to The Branch Manager and Grievance Officer, Bharat Commercial Bank; Lender grievance to The Grievance Redressal Officer, FinTrust Digital NBFC; Insurer intimation to The Claims Department, Suraksha Life; Same-person affidavit (draft).",
+        "citation_ids": [],
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "golden-deshmukh",
+    "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+    "model": "gemini-3.8-flash",
+    "status": "done",
+    "question": "Did you sign as a co-borrower or guarantor on the loan?",
+    "co_borrower": true,
+    "final": "For Account A, the bank's demand for a succession certificate and third-party surety is unlawful, and because payment was due on 16 Nov 2026, the bank is 13 days late and owes delay compensation of at least ₹3,993. For Account B, Kusum can collect the funds under the nominee route to hold as trustee for the three legal heirs, who inherit equally in 1/3 shares each. On the loan, Sunita signed the loan and is personally liable under the contract, up to ₹1,80,400 before any insurance payment, while the extra charge of ₹12,000 is not leviable. Credit-life insurance covers ₹1,68,000 under the policy, and the insurance card has the details. I have prepared grievance letters for Bharat Commercial Bank and FinTrust Digital NBFC, a claim intimation for Suraksha Life, and a same-person affidavit. The family should submit the insurance claim right away for settlement by 14 Dec 2026, send the letters to the bank and lender, and if there is no satisfactory reply, approach the RBI Ombudsman between 29 Dec 2026 and 29 Mar 2027.",
+    "final_checked": true,
+    "steps": [
+      {
+        "tool": "get_case_overview",
+        "args": {},
+        "reason": "Get case overview to identify accounts, loans, and heirs.",
+        "result": "Rajeshwar Vinayak Deshmukh, died 12 Oct 2026, Hindu, Will: none. Heirs: Sunita (widow, 46), Aditya (son, 22), Kusum (mother, 74). Accounts: A: ₹11,50,000 at Bharat Commercial Bank, nominee none; B: ₹3,00,000 at Bharat Commercial Bank, nominee Kusum. Loan: FinTrust Digital NBFC demands ₹1,92,400 from Sunita. Not known yet: whether Sunita signed the loan.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_identity",
+        "args": {},
+        "reason": "Verify bank records match the deceased's identity.",
+        "result": "Account A: Same person, spelling variant Account B: Same person, spelling variant",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "route_account",
+        "args": {
+          "account_id": "A"
+        },
+        "reason": "Determine legal procedure for account A.",
+        "result": "Simplified route: ₹11,50,000 is within the ₹15,00,000 limit (a bank may set a higher one). No succession certificate and no third-party surety.",
+        "citation_ids": [
+          "RBI-DC25-SIMP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "route_account",
+        "args": {
+          "account_id": "B"
+        },
+        "reason": "Determine legal procedure for account B.",
+        "result": "Nominee route. Kusum can collect ₹3,00,000 but holds it as trustee for the legal heirs.",
+        "citation_ids": [
+          "RBI-DC25-NOM",
+          "BR-45ZA",
+          "SC-TALWAR10",
+          "SC-YEZDANI23"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "heir_shares",
+        "args": {},
+        "reason": "Determine inheritance shares among heirs.",
+        "result": "Class I heirs inherit together: Sunita 1/3, Aditya 1/3, Kusum 1/3.",
+        "citation_ids": [
+          "HSA-8",
+          "HSA-10",
+          "HSA-SCH"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "ask_family",
+        "args": {
+          "fact": "co_borrower",
+          "question": "Did you sign as a co-borrower or guarantor on the loan?"
+        },
+        "reason": "Ascertain whether Sunita co-signed the loan.",
+        "result": "Did you sign as a co-borrower or guarantor on the loan?",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_recovery_conduct",
+        "args": {},
+        "reason": "Review lender conduct for harassment or regulatory breaches.",
+        "result": "Needed first: did Sunita sign the loan? Use ask_family (co_borrower).",
+        "citation_ids": [],
+        "ok": false
+      },
+      {
+        "tool": "check_insurance",
+        "args": {},
+        "reason": "Check credit-life insurance coverage on the loan.",
+        "result": "₹1,68,000 is to be claimed from Suraksha Life under GCPP-992104. Demanding it from the family is unfair while cover exists. The policy was 19 months old. Within three years, the insurer may repudiate only for fraud or material misstatement, with written grounds. If it alleges fraud after the insured's death, the law puts the onus of disproving it on the beneficiaries. By 14 Dec 2026, or 13 Jan 2027 if an investigation is needed.",
+        "citation_ids": [
+          "RBI-KFS",
+          "IRDAI-PPI24",
+          "INS-45"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "family_answer",
+        "args": {},
+        "reason": "",
+        "result": "Yes, signed the loan",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_demands",
+        "args": {
+          "account_id": "A"
+        },
+        "reason": "Check legality of bank document demands for account A.",
+        "result": "No. The demand for succession certificate and third party surety is unlawful on this route.",
+        "citation_ids": [
+          "RBI-DC25-SIMP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_demands",
+        "args": {
+          "account_id": "B"
+        },
+        "reason": "Check legality of bank document demands for account B.",
+        "result": "No unlawful demand found.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_deadline",
+        "args": {
+          "account_id": "A"
+        },
+        "reason": "Check settlement deadline and interest for account A.",
+        "result": "Due 16 Nov 2026; 13 days late. Compensation of at least ₹3,993 at 9.75% a year.",
+        "citation_ids": [
+          "RBI-DC25-TAT",
+          "RBI-DC25-COMP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_deadline",
+        "args": {
+          "account_id": "B"
+        },
+        "reason": "Check settlement deadline for account B.",
+        "result": "No complete claim has been filed yet.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "audit_loan",
+        "args": {},
+        "reason": "Audit loan demand and charges.",
+        "result": "Yes. Sunita signed the loan and is personally liable under the contract, up to ₹1,80,400 before any insurance payment. The estate limit protects an heir only. ₹12,000 is not in the KFS and is not leviable without explicit consent. ₹1,68,000 is to be claimed from Suraksha Life under GCPP-992104. Demanding it from the family is unfair while cover exists.",
+        "citation_ids": [
+          "CPC-50-2",
+          "RBI-KFS",
+          "IRDAI-PPI24"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_recovery_conduct",
+        "args": {},
+        "reason": "Check recovery conduct now that co_borrower fact is known.",
+        "result": "3 recovery-conduct breaches found.",
+        "citation_ids": [
+          "RBI-RA22"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "ombudsman_dates",
+        "args": {},
+        "reason": "Determine RBI Ombudsman filing dates.",
+        "result": "Eligible from 29 Dec 2026 if there is no satisfactory reply; file by 29 Mar 2027.",
+        "citation_ids": [
+          "RBIOS26"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_readiness",
+        "args": {},
+        "reason": "Evaluate claim readiness before and after letters.",
+        "result": "Readiness now 60, after the letters 95.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "draft_letters",
+        "args": {},
+        "reason": "Draft all required letters for bank and lender.",
+        "result": "Prepared: Bank grievance to The Branch Manager and Grievance Officer, Bharat Commercial Bank; Lender grievance to The Grievance Redressal Officer, FinTrust Digital NBFC; Insurer intimation to The Claims Department, Suraksha Life; Same-person affidavit (draft).",
+        "citation_ids": [],
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "edge-contested-will",
+    "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+    "model": "gemini-3.8-flash",
+    "status": "handed_off",
+    "question": "",
+    "co_borrower": null,
+    "final": "Contact the Pune District Legal Services Authority (free legal aid) or an advocate.",
+    "final_checked": true,
+    "steps": [
+      {
+        "tool": "get_case_overview",
+        "args": {},
+        "reason": "Get overview of deceased, heirs, accounts, and loan",
+        "result": "Madhav Shankar Kulkarni, died 15 Sep 2026, Hindu, Will: contested. Heirs: Leela (widow, 61), Nikhil (son, 34). Accounts: W: ₹24,00,000 at Bharat Commercial Bank, nominee none.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_identity",
+        "args": {},
+        "reason": "Verify deceased identity against bank records",
+        "result": "Account W: Exact match",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "route_account",
+        "args": {
+          "account_id": "W"
+        },
+        "reason": "Determine legal procedure for account W",
+        "result": "The claim is contested, so the simplified route is closed. The bank settles only on probate, letter of administration, succession certificate or a court order.",
+        "citation_ids": [
+          "RBI-DC25-DISP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "escalate_to_human",
+        "args": {
+          "summary": "The will of late Madhav Shankar Kulkarni is contested, closing the simplified settlement route for Bharat Commercial Bank account W (₹24,00,000). The bank requires a probate, letter of administration, succession certificate, or court order. Escalating to legal aid or an advocate for court representation.",
+          "kind": "engine_stop"
+        },
+        "reason": "Contested claim requires court representation via legal aid or advocate",
+        "result": "Contact the Pune District Legal Services Authority (free legal aid) or an advocate.",
+        "citation_ids": [],
+        "ok": true
+      }
+    ]
+  }
+]

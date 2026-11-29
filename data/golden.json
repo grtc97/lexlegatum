@@ -1,0 +1,59 @@
+{
+  "case_id": "golden-deshmukh",
+  "title": "The Deshmukh family",
+  "disclaimer": "SAMPLE - FICTIONAL",
+  "as_of_date": "2026-11-29",
+  "deceased": {
+    "name": "Rajeshwar Vinayak Deshmukh", "dob": "1977-05-14", "pan": "ABCPD4821K",
+    "date_of_death": "2026-10-12", "religion": "Hindu", "gender": "male",
+    "place_of_death": "Pune", "will": "none"
+  },
+  "heirs": [
+    {"name": "Sunita", "relation": "widow", "age": 46},
+    {"name": "Aditya", "relation": "son", "age": 22},
+    {"name": "Kusum", "relation": "mother", "age": 74}
+  ],
+  "dispute_among_heirs": false,
+  "accounts": [
+    {
+      "account_id": "A", "bank_name": "Bharat Commercial Bank", "bank_type": "commercial",
+      "amount": 1150000, "components": {"savings": 250000, "fixed_deposit": 900000},
+      "nominee": null, "name_on_record": "RAJESH V. DESHMUKH",
+      "pan_on_record": "ABCPD4821K", "dob_on_record": "1977-05-14",
+      "claim": {
+        "documents_submitted": ["ANNEX_I_B", "DEATH_CERTIFICATE", "CLAIMANT_OVD", "ANNEX_I_C", "ANNEX_I_D", "ANNEX_I_E_OR_LEGAL_HEIR_CERTIFICATE"],
+        "documents_complete_on": "2026-11-01",
+        "settled_on": null,
+        "delay_attributable_to_bank": true,
+        "bank_demands": ["SUCCESSION_CERTIFICATE", "THIRD_PARTY_SURETY"],
+        "bank_remark": "Submit court succession certificate and a third-party surety for claims above ₹5 lakh."
+      }
+    },
+    {
+      "account_id": "B", "bank_name": "Bharat Commercial Bank", "bank_type": "commercial",
+      "amount": 300000, "components": {"fixed_deposit": 300000},
+      "nominee": "Kusum", "name_on_record": "RAJESH V. DESHMUKH",
+      "pan_on_record": "ABCPD4821K", "dob_on_record": "1977-05-14",
+      "claim": null
+    }
+  ],
+  "loan": {
+    "lender": "FinTrust Digital NBFC", "sourced_via": "fintech app",
+    "sanctioned_on": "2025-03-10", "sanctioned_amount": 220000,
+    "kfs_charge_codes": ["PROCESSING_FEE", "BOUNCE_CHARGE", "PENAL_CHARGE"],
+    "credit_life": {"policy_number": "GCPP-992104", "insurer": "Suraksha Life", "policy_start": "2025-03-10"},
+    "co_borrowers": [], "guarantors": [],
+    "demand": {
+      "notice_date": "2026-11-22", "demanded_from": "Sunita", "total": 192400,
+      "principal": 168000, "interest": 12400,
+      "charges": [{"code": "FIELD_RECOVERY", "label": "Deceased Account Legal & Field Recovery Charge", "amount": 12000}]
+    },
+    "recovery_events": [
+      {"kind": "CALL", "on": "2026-11-20", "at": "21:40", "description": "Recovery agent called Sunita at 9:40 PM"},
+      {"kind": "WORKPLACE_THREAT", "on": "2026-11-22", "description": "Notice threatens home and workplace visits"},
+      {"kind": "PERSONAL_LIABILITY_CLAIM", "on": "2026-11-22", "description": "Notice demands payment from Sunita personally within 72 hours"},
+      {"kind": "PAN_THREAT", "on": "2026-11-22", "description": "Notice threatens to report the family PAN"}
+    ]
+  },
+  "grievance_date": "2026-11-29"
+}

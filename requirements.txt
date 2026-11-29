@@ -1,0 +1,23 @@
+# UI
+streamlit
+
+# LLM + structured output
+google-genai
+pydantic
+
+# Voice (ElevenLabs REST) + HTTP
+requests
+
+# Data science
+pandas
+rapidfuzz
+rank-bm25
+
+# Documents
+python-docx
+
+# Config
+python-dotenv
+
+# Testing
+pytest

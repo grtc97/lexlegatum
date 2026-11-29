@@ -1,0 +1,34 @@
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Private notes
+documentation.md
+architecture.md
+CLAUDE.md
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Logs
+logs/
+
+# Archives
+*.zip
+
+# Large media
+assets/backup_demo.mp4
+# Uncomment to keep the repo light:
+# data/sources/*.pdf
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# project notes
+notes/
