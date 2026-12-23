@@ -14,9 +14,10 @@ from typing import Callable, Literal
 
 from pydantic import BaseModel, Field
 
-from backend import config, engine, llm
+from backend import engine, llm
 from backend.config import LEXEVAL_RESULTS_PATH, Settings
 from backend.corpus import Citation, get_rules, unknown_citations
+from backend.dated_values import legal_int, starts
 from backend.schemas import Account, CaseFile, Charge, Claim, Deceased, Heir, Loan, LoanDemand, RecoveryEvent, RuleResult
 
 logger = logging.getLogger(__name__)
@@ -133,9 +134,9 @@ def _date(value: str | None, default: date | None = None) -> date | None:
 
 def _account(f: QuestionFacts, nominee: str | None = None, amount: int | None = None) -> Account:
     bank = f.bank_type or "commercial"
-    limit = config.SIMPLIFIED_LIMIT_COMMERCIAL if bank == "commercial" else config.SIMPLIFIED_LIMIT_COOPERATIVE
-    value = amount or f.amount or limit
     done = _date(f.documents_complete_on)
+    on = max(done or _date(f.as_of, date.today()), starts("settlement_days"))
+    value = amount or f.amount or legal_int(f"simplified_limit_{'commercial' if bank == 'commercial' else 'cooperative'}", on)
     return Account(
         account_id="Q", bank_name="Bank", bank_type=bank, amount=value, nominee=nominee, name_on_record="X",
         pan_on_record="X", dob_on_record=date(1970, 1, 1),
@@ -184,7 +185,7 @@ def _dispute(f: QuestionFacts) -> list[RuleResult]:
     return [engine.route_deposit(account, _case(f, [account], dispute=True))]
 
 
-def _delay(f: QuestionFacts, bank_rate: Decimal) -> list[RuleResult]:
+def _delay(f: QuestionFacts, bank_rate: Decimal | None) -> list[RuleResult]:
     if not _date(f.documents_complete_on):
         return _lookup("TAT-02", "RBI-DC25-COMP")
     rate = Decimal(str(f.bank_rate_percent)) if f.bank_rate_percent else bank_rate
@@ -224,7 +225,7 @@ def _health(f: QuestionFacts) -> list[RuleResult]:
     return [engine.health_moratorium(f.continuous_months)] if f.continuous_months else _lookup("INS-04", "IRDAI-HLT24")
 
 
-def engine_results(f: QuestionFacts, bank_rate: Decimal) -> list[RuleResult]:
+def engine_results(f: QuestionFacts, bank_rate: Decimal | None) -> list[RuleResult]:
     """Run the engine rules for the topic."""
     solvers: dict[str, Callable[[], list[RuleResult | None]]] = {
         "deposit_no_nominee": lambda: _deposit(f),
@@ -258,7 +259,7 @@ _LISTS = {"prescribed_documents": "Documents", "unlawful_demands": "Unlawful dem
 
 def _tidy(text: str) -> str:
     """Remove amounts the question did not give (they reach the engine as zero)."""
-    text = text.replace(" for ₹0?", "?").replace(", up to ₹0 before any insurance payment", "")
+    text = text.replace(" for ₹0?", "?").replace(", up to ₹0", "")
     return re.sub(r"Up to ₹0 is payable only from the estate\.", "", text).strip()
 
 
@@ -274,7 +275,7 @@ def _answer_part(result: RuleResult, corpus: dict[str, Citation]) -> str:
     return " ".join(filter(None, [_tidy(result.conclusion), *lists, result.action_required, *law]))
 
 
-def solve_lexeval_question(facts: QuestionFacts, bank_rate: Decimal, corpus: dict[str, Citation]) -> dict:
+def solve_lexeval_question(facts: QuestionFacts, bank_rate: Decimal | None, corpus: dict[str, Citation]) -> dict:
     """Answer from typed facts, with rule and citations. Raises LexEvalError if out of scope."""
     results = engine_results(facts, bank_rate)
     citations = list(dict.fromkeys(c for r in results for c in r.citation_ids))

@@ -1,0 +1,120 @@
+{
+  "about": "Model prices with start and end dates. The November start is the earliest use in this project, not the date Google set the price.",
+  "checked_on": "2026-12-23",
+  "values": {
+    "gemini-3.8-flash/input": {
+      "unit": "US dollars per 1 million tokens",
+      "periods": [
+        {
+          "value": "0.75",
+          "from": "2026-11-01",
+          "to": "2026-12-31",
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "value": "1.50",
+          "from": "2027-01-01",
+          "to": null,
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      ]
+    },
+    "gemini-3.8-flash/cached_input": {
+      "unit": "US dollars per 1 million tokens",
+      "periods": [
+        {
+          "value": "0.075",
+          "from": "2026-11-01",
+          "to": "2026-12-31",
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "value": "0.15",
+          "from": "2027-01-01",
+          "to": null,
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      ]
+    },
+    "gemini-3.8-flash/output": {
+      "unit": "US dollars per 1 million tokens",
+      "periods": [
+        {
+          "value": "3.75",
+          "from": "2026-11-01",
+          "to": "2026-12-31",
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "value": "7.50",
+          "from": "2027-01-01",
+          "to": null,
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      ]
+    },
+    "gemini-3.6-flash/input": {
+      "unit": "US dollars per 1 million tokens",
+      "periods": [
+        {
+          "value": "0.75",
+          "from": "2026-11-01",
+          "to": "2026-12-31",
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "value": "1.50",
+          "from": "2027-01-01",
+          "to": null,
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      ]
+    },
+    "gemini-3.6-flash/cached_input": {
+      "unit": "US dollars per 1 million tokens",
+      "periods": [
+        {
+          "value": "0.075",
+          "from": "2026-11-01",
+          "to": "2026-12-31",
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "value": "0.15",
+          "from": "2027-01-01",
+          "to": null,
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      ]
+    },
+    "gemini-3.6-flash/output": {
+      "unit": "US dollars per 1 million tokens",
+      "periods": [
+        {
+          "value": "3.75",
+          "from": "2026-11-01",
+          "to": "2026-12-31",
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "value": "7.50",
+          "from": "2027-01-01",
+          "to": null,
+          "source": "Google Gemini API pricing page, paid tier, standard",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        }
+      ]
+    }
+  }
+}

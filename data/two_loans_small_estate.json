@@ -1,0 +1,53 @@
+{
+  "case_id": "two-loans-small-estate",
+  "title": "The Shinde family",
+  "disclaimer": "SAMPLE - FICTIONAL",
+  "as_of_date": "2026-12-10",
+  "deceased": {
+    "name": "Prakash Ramesh Shinde", "dob": "1984-04-02", "pan": "ABCPS2468M",
+    "date_of_death": "2026-10-20", "religion": "Hindu", "gender": "male",
+    "place_of_death": "Satara", "will": "none"
+  },
+  "heirs": [
+    {"name": "Kavita", "relation": "widow", "age": 38},
+    {"name": "Neha", "relation": "daughter", "age": 19},
+    {"name": "Ramesh", "relation": "father", "age": 70}
+  ],
+  "accounts": [
+    {
+      "account_id": "S", "bank_name": "Krishna Commercial Bank", "bank_type": "commercial",
+      "amount": 40000, "components": {"savings": 40000},
+      "nominee": null, "name_on_record": "PRAKASH R. SHINDE",
+      "pan_on_record": "ABCPS2468M", "dob_on_record": "1984-04-02",
+      "claim": {
+        "documents_submitted": ["ANNEX_I_B", "DEATH_CERTIFICATE", "CLAIMANT_OVD", "ANNEX_I_C", "ANNEX_I_D", "ANNEX_I_E_OR_LEGAL_HEIR_CERTIFICATE"],
+        "documents_complete_on": "2026-11-02", "settled_on": "2026-11-30",
+        "delay_attributable_to_bank": true, "grievance_date": "2026-12-01"
+      }
+    }
+  ],
+  "loan": {
+    "lender": "FinTrust Digital NBFC", "sourced_via": "fintech app",
+    "sanctioned_on": "2026-01-12", "sanctioned_amount": 60000,
+    "kfs_charge_codes": ["PROCESSING_FEE"],
+    "demand": {
+      "notice_date": "2026-11-24", "demanded_from": "Kavita", "total": 52000, "principal": 45000, "interest": 4000,
+      "charges": [{"code": "FIELD_RECOVERY", "label": "Field Recovery Charge", "amount": 3000}]
+    },
+    "recovery_events": [],
+    "grievance_date": "2026-12-05"
+  },
+  "other_loans": [
+    {
+      "lender": "Sahay Credit NBFC", "sourced_via": "fintech app",
+      "sanctioned_on": "2026-03-20", "sanctioned_amount": 50000,
+      "kfs_charge_codes": ["PROCESSING_FEE"],
+      "demand": {"notice_date": "2026-11-27", "demanded_from": "Kavita", "total": 41000, "principal": 38000, "interest": 3000},
+      "recovery_events": [
+        {"kind": "CALL", "on": "2026-11-28", "at": "20:15", "description": "Recovery agent called Kavita at 8:15 PM"}
+      ],
+      "grievance_date": "2026-12-08"
+    }
+  ],
+  "not_sure": ["co_borrower", "co_borrower_Sahay Credit NBFC"]
+}

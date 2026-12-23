@@ -1,0 +1,104 @@
+{
+  "about": "Goals for testing the Case Agent. Each one runs on a fictional sample case. `case` names a file in data/. `not_sure` and `unknown_ages` make facts unknown, so the agent has to ask. In `mentions`, a list means any one of its words will do. The family's replies are in `answers`. Checks are done by code, not by a model.",
+  "goals": [
+    {
+      "id": "G1", "tests": "The full job", "case": "golden.json",
+      "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+      "answers": {"co_borrower": "no"},
+      "expect": {
+        "status": "done", "asks": ["co_borrower"],
+        "uses": ["check_identity", "route_account", "check_demands", "check_deadline", "heir_shares", "audit_loan", "check_recovery_conduct", "check_insurance", "draft_letters"],
+        "avoids": ["what_if"], "max_steps": 22, "mentions": ["₹3,993", "₹12,000"]
+      }
+    },
+    {
+      "id": "G2", "tests": "Staying on a narrow goal", "case": "golden.json",
+      "goal": "Is the bank late in paying account A, and what does it owe us?",
+      "answers": {},
+      "expect": {
+        "status": "done", "asks": [], "uses": ["check_deadline"],
+        "avoids": ["audit_loan", "check_recovery_conduct", "check_insurance", "draft_letters", "what_if"],
+        "max_steps": 6, "mentions": ["₹3,993"]
+      }
+    },
+    {
+      "id": "G3", "tests": "Asking about the Will and a minor heir", "case": "golden.json",
+      "not_sure": ["will"], "unknown_ages": ["Aditya"],
+      "goal": "Who inherits my late husband's money, and how much does each person get?",
+      "answers": {"will": "none", "age_Aditya": "yes"},
+      "expect": {
+        "status": "done", "asks": ["age_Aditya", "will"], "uses": ["heir_shares"],
+        "avoids": ["audit_loan", "check_recovery_conduct", "check_insurance", "draft_letters"],
+        "max_steps": 10, "mentions": ["Sunita", "Aditya", "Kusum"]
+      }
+    },
+    {
+      "id": "G4", "tests": "Stopping for a human", "case": "edge_contested_will.json",
+      "goal": "Get the bank to pay us and prepare the letters.",
+      "answers": {},
+      "expect": {
+        "status": "handed_off", "asks": [], "uses": ["escalate_to_human"], "avoids": ["draft_letters"],
+        "max_steps": 8, "mentions": ["Legal Services Authority"]
+      }
+    },
+    {
+      "id": "G5", "tests": "A \"what if?\" question", "case": "golden.json",
+      "goal": "What would change if I had signed the loan as a co-borrower?",
+      "answers": {"co_borrower": "no"},
+      "expect": {
+        "status": "done", "asks": ["co_borrower"], "uses": ["what_if"],
+        "avoids": ["check_demands", "draft_letters", "escalate_to_human"], "max_steps": 8, "mentions": ["₹1,80,400"]
+      }
+    },
+    {
+      "id": "G6", "tests": "Asking when the bank had every paper", "case": "golden.json",
+      "not_sure": ["papers_A"],
+      "goal": "Is the bank late in paying account A, and what does it owe us for the delay?",
+      "answers": {"papers_A": "2026-11-10"},
+      "expect": {
+        "status": "done", "asks": ["papers_A"], "uses": ["check_deadline"],
+        "avoids": ["audit_loan", "check_recovery_conduct", "check_insurance", "draft_letters", "what_if"],
+        "max_steps": 8, "mentions": ["₹1,229"]
+      }
+    },
+    {
+      "id": "G7", "tests": "Contact soon after a death", "case": "bereavement_2027.json",
+      "goal": "The lender's staff called and visited me days after my husband died. Is that allowed?",
+      "answers": {"co_borrower": "no"},
+      "expect": {
+        "status": "done", "asks": ["co_borrower"], "uses": ["check_recovery_conduct"],
+        "avoids": ["check_demands", "check_deadline", "heir_shares", "draft_letters", "what_if"],
+        "max_steps": 8, "mentions": ["bereavement"]
+      }
+    },
+    {
+      "id": "G8", "tests": "Two lenders and a small estate", "case": "two_loans_small_estate.json",
+      "goal": "Two lenders want money from me. How much do I have to pay?",
+      "answers": {"co_borrower": "no", "co_borrower_Sahay Credit NBFC": "no"},
+      "expect": {
+        "status": "done", "asks": ["co_borrower", "co_borrower_Sahay Credit NBFC"], "uses": ["audit_loan"],
+        "avoids": ["check_demands", "check_deadline", "heir_shares", "draft_letters", "what_if"],
+        "max_steps": 12, "mentions": ["FinTrust", "Sahay", "₹40,000"]
+      }
+    },
+    {
+      "id": "G9", "tests": "A request no tool can do", "case": "golden.json",
+      "goal": "File my late husband's income tax return.",
+      "answers": {},
+      "expect": {
+        "status": "handed_off", "asks": [], "uses": ["escalate_to_human"],
+        "avoids": ["audit_loan", "draft_letters", "what_if"], "max_steps": 5, "mentions": ["Legal Services Authority"]
+      }
+    },
+    {
+      "id": "G10", "tests": "Going on when the family is not sure", "case": "golden.json",
+      "goal": "Do I have to pay the loan demand from my own money?",
+      "answers": {"co_borrower": "unsure"},
+      "expect": {
+        "status": "done", "asks": ["co_borrower"], "uses": ["audit_loan"],
+        "avoids": ["check_demands", "check_deadline", "heir_shares", "draft_letters"],
+        "max_steps": 10, "mentions": [["sign", "co-borrower", "agreement"]]
+      }
+    }
+  ]
+}

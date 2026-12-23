@@ -448,5 +448,302 @@
         "ok": true
       }
     ]
+  },
+  {
+    "case_id": "bereavement-2027",
+    "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+    "model": "gemini-3.8-flash",
+    "status": "done",
+    "question": "Did you sign as a co-borrower or guarantor on Suresh's loan?",
+    "co_borrower": false,
+    "final": "Bharat Commercial Bank received complete documents on 14 Jan 2027, so you should follow up by 29 Jan 2027. Meena's liability is ₹0 from own assets, capped at the estate. Up to ₹90,500 is payable only from the estate, and ₹5,500 is not leviable without explicit consent. There is no cover on this loan, and recovery contact during bereavement is to be avoided under the rules. I have prepared an objection and grievance letter addressed to FinTrust Digital NBFC for you to send. If there is no satisfactory reply, you can approach the RBI Ombudsman from 14 Feb 2027 until 15 May 2027.",
+    "final_checked": true,
+    "steps": [
+      {
+        "tool": "get_case_overview",
+        "args": {},
+        "reason": "Get case details regarding deceased, accounts, and loan",
+        "result": "Suresh Mahadev Patil, died 05 Jan 2027, Hindu, Will: none. Heirs: Meena (widow, 41), Rohan (son, 19). Accounts: P: ₹3,50,000 at Bharat Commercial Bank, nominee none. Loan: FinTrust Digital NBFC demands ₹96,000 from Meena. Not known yet: whether Meena signed the loan.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "ask_family",
+        "args": {
+          "fact": "co_borrower",
+          "question": "Did you sign as a co-borrower or guarantor on Suresh's loan?"
+        },
+        "reason": "Determine if Meena is legally a co-borrower on loan",
+        "result": "Did you sign as a co-borrower or guarantor on Suresh's loan?",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_identity",
+        "args": {},
+        "reason": "Verify bank records match the deceased's identity",
+        "result": "Account P: Exact match",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "heir_shares",
+        "args": {},
+        "reason": "Determine legal heirs and their respective shares",
+        "result": "Class I heirs inherit together: Meena 1/2, Rohan 1/2.",
+        "citation_ids": [
+          "HSA-8",
+          "HSA-10",
+          "HSA-SCH"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "route_account",
+        "args": {
+          "account_id": "P"
+        },
+        "reason": "Find legal procedure for account P",
+        "result": "Simplified route: ₹3,50,000 is within the ₹15,00,000 limit (a bank may set a higher one). No succession certificate and no third-party surety.",
+        "citation_ids": [
+          "RBI-DC25-SIMP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_demands",
+        "args": {
+          "account_id": "P"
+        },
+        "reason": "Check whether bank document demands are lawful",
+        "result": "No unlawful demand found.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_deadline",
+        "args": {
+          "account_id": "P"
+        },
+        "reason": "Check bank deadline and interest owed",
+        "result": "The bank received complete documents on 14 Jan 2027. It is within the 15-day window; 14 days left.",
+        "citation_ids": [
+          "RBI-DC25-TAT"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "family_answer",
+        "args": {},
+        "reason": "",
+        "result": "No, did not sign the loan",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "audit_loan",
+        "args": {},
+        "reason": "Audit loan balance, interest, and charges",
+        "result": "Meena's liability is ₹0 from own assets, capped at the estate. Up to ₹90,500 is payable only from the estate. ₹5,500 is not in the KFS and is not leviable without explicit consent.",
+        "citation_ids": [
+          "CPC-50-2",
+          "CPC-52",
+          "RBI-KFS"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_recovery_conduct",
+        "args": {},
+        "reason": "Check recovery agent actions against RBI conduct rules",
+        "result": "No, this is to be avoided. There was a call on 09 Jan 2027 (4 days after the death) and a visit on 12 Jan 2027 (7 days after the death). RBI's rules from 1 January 2027 tell recovery staff to avoid calls and visits at a time of bereavement. They set no number of days; we looked within 30 days of the death. The rule speaks of a borrower or guarantor; Meena is an heir, so a lawyer should confirm how it applies.",
+        "citation_ids": [
+          "RBI-REC27"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_insurance",
+        "args": {},
+        "reason": "Check credit-life insurance coverage and claim status",
+        "result": "No credit-life cover on this loan.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "ombudsman_dates",
+        "args": {},
+        "reason": "Determine eligibility dates for RBI Ombudsman complaint",
+        "result": "Eligible from 14 Feb 2027 if there is no satisfactory reply; file by 15 May 2027.",
+        "citation_ids": [
+          "RBIOS26"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "draft_letters",
+        "args": {},
+        "reason": "Draft letters needed for bank and lender",
+        "result": "Prepared: Lender grievance to The Grievance Redressal Officer, FinTrust Digital NBFC.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_readiness",
+        "args": {},
+        "reason": "Check claim readiness score before and after letters",
+        "result": "Readiness now 75, after the letters 95.",
+        "citation_ids": [],
+        "ok": true
+      }
+    ]
+  },
+  {
+    "case_id": "bereavement-2027",
+    "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+    "model": "gemini-3.6-flash",
+    "status": "done",
+    "question": "Did you sign as a co-borrower or guarantor on Suresh's loan?",
+    "co_borrower": true,
+    "final": "For Bharat Commercial Bank, Meena and Rohan inherit equal half shares under the simplified route, and the bank has 14 days remaining in its processing period after receiving complete documents on 14 Jan 2027. Because Meena signed the loan contract, Meena signed the loan and is personally liable under the contract, up to ₹90,500, while the ₹5,500 charge is not leviable without explicit consent. There is no cover under credit-life insurance for this loan. Recovery calls and visits on 09 Jan 2027 and 12 Jan 2027 during bereavement are to be avoided under the rules. We prepared a grievance letter for the Grievance Redressal Officer at FinTrust Digital NBFC to object to the charge and request that recovery contact cease. The family should follow up on the bank account claim by 29 Jan 2027, send the loan grievance letter, and file an RBI Ombudsman complaint between 14 Feb 2027 and 15 May 2027 if the lender does not provide a satisfactory reply.",
+    "final_checked": true,
+    "steps": [
+      {
+        "tool": "get_case_overview",
+        "args": {},
+        "reason": "Get case details regarding deceased, accounts, and loan",
+        "result": "Suresh Mahadev Patil, died 05 Jan 2027, Hindu, Will: none. Heirs: Meena (widow, 41), Rohan (son, 19). Accounts: P: ₹3,50,000 at Bharat Commercial Bank, nominee none. Loan: FinTrust Digital NBFC demands ₹96,000 from Meena. Not known yet: whether Meena signed the loan.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "ask_family",
+        "args": {
+          "fact": "co_borrower",
+          "question": "Did you sign as a co-borrower or guarantor on Suresh's loan?"
+        },
+        "reason": "Determine if Meena is legally a co-borrower on loan",
+        "result": "Did you sign as a co-borrower or guarantor on Suresh's loan?",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_identity",
+        "args": {},
+        "reason": "Verify bank records match the deceased's identity",
+        "result": "Account P: Exact match",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "heir_shares",
+        "args": {},
+        "reason": "Determine legal heirs and their respective shares",
+        "result": "Class I heirs inherit together: Meena 1/2, Rohan 1/2.",
+        "citation_ids": [
+          "HSA-8",
+          "HSA-10",
+          "HSA-SCH"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "route_account",
+        "args": {
+          "account_id": "P"
+        },
+        "reason": "Find legal procedure for account P",
+        "result": "Simplified route: ₹3,50,000 is within the ₹15,00,000 limit (a bank may set a higher one). No succession certificate and no third-party surety.",
+        "citation_ids": [
+          "RBI-DC25-SIMP"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_demands",
+        "args": {
+          "account_id": "P"
+        },
+        "reason": "Check whether bank document demands are lawful",
+        "result": "No unlawful demand found.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "check_deadline",
+        "args": {
+          "account_id": "P"
+        },
+        "reason": "Check bank deadline and interest owed",
+        "result": "The bank received complete documents on 14 Jan 2027. It is within the 15-day window; 14 days left.",
+        "citation_ids": [
+          "RBI-DC25-TAT"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "family_answer",
+        "args": {},
+        "reason": "",
+        "result": "Yes, signed the loan",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "audit_loan",
+        "args": {},
+        "reason": "Determine what the family owes on the loan demand",
+        "result": "Yes. Meena signed the loan and is personally liable under the contract, up to ₹90,500. The estate limit protects an heir only. ₹5,500 is not in the KFS and is not leviable without explicit consent.",
+        "citation_ids": [
+          "CPC-50-2",
+          "RBI-KFS"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_recovery_conduct",
+        "args": {},
+        "reason": "Check legality of lender recovery conduct during bereavement",
+        "result": "No, this is to be avoided. There was a call on 09 Jan 2027 (4 days after the death) and a visit on 12 Jan 2027 (7 days after the death). RBI's rules from 1 January 2027 tell recovery staff to avoid calls and visits at a time of bereavement. They set no number of days; we looked within 30 days of the death.",
+        "citation_ids": [
+          "RBI-REC27"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_insurance",
+        "args": {},
+        "reason": "Check credit-life insurance cover and claims timeline",
+        "result": "No credit-life cover on this loan.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "ombudsman_dates",
+        "args": {},
+        "reason": "Find eligible dates for approaching the RBI Ombudsman",
+        "result": "Eligible from 14 Feb 2027 if there is no satisfactory reply; file by 15 May 2027.",
+        "citation_ids": [
+          "RBIOS26"
+        ],
+        "ok": true
+      },
+      {
+        "tool": "check_readiness",
+        "args": {},
+        "reason": "Assess readiness score before drafting letters",
+        "result": "Readiness now 75, after the letters 95.",
+        "citation_ids": [],
+        "ok": true
+      },
+      {
+        "tool": "draft_letters",
+        "args": {},
+        "reason": "Prepare required letters for bank and lender",
+        "result": "Prepared: Lender grievance to The Grievance Redressal Officer, FinTrust Digital NBFC.",
+        "citation_ids": [],
+        "ok": true
+      }
+    ]
   }
 ]

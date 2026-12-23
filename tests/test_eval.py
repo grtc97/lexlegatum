@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from backend import config, eval as lexeval, llm
+from backend import config, eval as lexeval
 from backend.corpus import load_corpus
 from backend.eval import HeirCount, QuestionFacts
 

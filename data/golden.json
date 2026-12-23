@@ -55,5 +55,6 @@
       {"kind": "PAN_THREAT", "on": "2026-11-22", "description": "Notice threatens to report the family PAN"}
     ]
   },
-  "grievance_date": "2026-11-29"
+  "grievance_date": "2026-11-29",
+  "not_sure": ["co_borrower"]
 }

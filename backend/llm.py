@@ -15,17 +15,22 @@ from google import genai
 from google.genai import types
 from pydantic import BaseModel, ValidationError
 
+from backend import limits
 from backend.config import DATA_DIR, Settings
 from backend.corpus import Citation, text_citations_ok
 from backend.schemas import CaseFile, CaseOutcome
+from backend.summary_check import minimum_as_exact, misplaced_figures
 
 logger = logging.getLogger(__name__)
 
 EXPLANATIONS_PATH = DATA_DIR / "explanations.json"
 ATTEMPTS_PER_MODEL = 2
 _SMALL_NUMBER = 100
-_FORBIDDEN = ("void", "legal notice", "cease and desist")
+_FORBIDDEN = re.compile(r"\b(?:void|legal notice|cease and desist)\b")  # whole words, so "avoid" is allowed
 _NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+# Words that carry a statement's legal direction; losing or adding one can reverse it.
+_POLARITY = re.compile(
+    r"\b(?:not|no|never|nor|only|unless|without|cannot|unlawful|unfair)\b|n['’]t\b", re.IGNORECASE)
 _LEADING_ZEROES = re.compile(r"^0+(?=\d)")
 _BARE_ZERO = re.compile(r"₹\s*0(?!\d|[.,]\d)")
 
@@ -93,17 +98,27 @@ def _model_config(model: str, schema: type[BaseModel]) -> types.GenerateContentC
     return types.GenerateContentConfig(response_mime_type="application/json", response_schema=schema, **extra)
 
 
-def _call(client: genai.Client, model: str, prompt: str, schema: type[BaseModel]) -> BaseModel:
-    """One call, parsed to the schema."""
-    response = client.models.generate_content(model=model, contents=prompt, config=_model_config(model, schema))
+def _call(client: genai.Client, model: str, prompt: str, schema: type[BaseModel], settings: Settings) -> BaseModel:
+    """One call within the daily budget, parsed to the schema. Unusable answers count too, because they are billed."""
+    hold = limits.reserve(settings, model, len(prompt))
+    try:
+        response = client.models.generate_content(model=model, contents=prompt, config=_model_config(model, schema))
+    except Exception as exc:
+        hold.failed(exc)
+        raise
+    hold.settle(getattr(response, "usage_metadata", None))
     return schema.model_validate_json(response.text or "")
 
 
 def generate(prompt: str, schema: type[BaseModel], settings: Settings,
              check: Callable[[BaseModel], bool]) -> BaseModel:
-    """Try the main model then the fallback (two attempts each); return the first answer that passes `check`."""
+    """Try the main model then the fallback (two attempts each); return the first answer that passes `check`.
+
+    Raises LLMError if no answer is usable, and limits.LiveAIBlocked if live AI is off or the budget is used up.
+    """
     if not settings.gemini_api_key:
         raise LLMError("No Gemini key configured")
+    limits.require_live(settings)
     client = genai.Client(
         api_key=settings.gemini_api_key,
         http_options=types.HttpOptions(timeout=settings.llm_timeout_s * 1000),
@@ -112,7 +127,9 @@ def generate(prompt: str, schema: type[BaseModel], settings: Settings,
         for attempt in range(1, ATTEMPTS_PER_MODEL + 1):
             started = time.monotonic()
             try:
-                answer = _call(client, model, prompt, schema)
+                answer = _call(client, model, prompt, schema, settings)
+            except limits.LiveAIBlocked:
+                raise
             except (ValidationError, ValueError) as exc:
                 logger.warning("%s attempt %d: unreadable answer (%s)", model, attempt, type(exc).__name__)
                 continue
@@ -130,9 +147,14 @@ def generate(prompt: str, schema: type[BaseModel], settings: Settings,
 
 # --- Checks ------------------------------------------------------------------
 
+def _number_list(text: str) -> list[str]:
+    """Numbers in order of appearance, without commas or leading zeroes (01 -> 1, 0.50 stays)."""
+    return [_LEADING_ZEROES.sub("", n.replace(",", "").rstrip(".")) for n in _NUMBER.findall(text)]
+
+
 def _numbers(text: str) -> set[str]:
-    """Numbers in the text, without commas or leading zeroes (01 -> 1, 0.50 stays)."""
-    return {_LEADING_ZEROES.sub("", n.replace(",", "").rstrip(".")) for n in _NUMBER.findall(text)}
+    """Distinct numbers in the text."""
+    return set(_number_list(text))
 
 
 def numbers_ok(text: str, facts: str) -> bool:
@@ -148,7 +170,7 @@ def numbers_ok(text: str, facts: str) -> bool:
 def wording_ok(text: str) -> bool:
     """Project wording rules: no forbidden terms; ₹0 always with its qualifier."""
     lowered = text.lower()
-    if any(term in lowered for term in _FORBIDDEN):
+    if _FORBIDDEN.search(lowered):
         return False
     qualified = ("₹0 from own assets, capped at the estate", "अपनी संपत्ति से ₹0, सीमा केवल मृतक की संपत्ति तक")
     for phrase in qualified:
@@ -230,14 +252,20 @@ def generate_explanation(facts: str, settings: Settings, corpus: dict[str, Citat
 
 def explain(case: CaseFile, outcome: CaseOutcome, settings: Settings, corpus: dict[str, Citation],
             live: bool) -> Explanation:
-    """Best available explanation: saved first (instant), then live, then the template."""
+    """Best available explanation: saved first (instant), then live, then the template.
+
+    A live request raises limits.LiveAIBlocked if it may not be made; ask again with live=False.
+    """
     facts = build_facts(case, outcome)
     saved = saved_explanation(facts, corpus)
     if saved and not live:
         return saved
     if live:
         try:
-            return generate_explanation(facts, settings, corpus)
+            answer = generate_explanation(facts, settings, corpus)
+            if not misplaced_figures(answer.english, outcome.results) and not minimum_as_exact(answer.english, outcome.results):
+                return answer
+            logger.warning("Live explanation not used: a figure is in the wrong place, or a minimum is written as exact")
         except LLMError as exc:
             logger.warning("Live explanation unavailable: %s", exc)
     return saved or template_explanation(outcome)
@@ -245,13 +273,21 @@ def explain(case: CaseFile, outcome: CaseOutcome, settings: Settings, corpus: di
 
 # --- Letters -----------------------------------------------------------------
 
+def _polarity(text: str) -> list[str]:
+    """Direction words in the text, in any order."""
+    return sorted(w.lower() for w in _POLARITY.findall(text))
+
+
 def _same_content(original: str, polished: str) -> bool:
-    """A polished paragraph must keep exactly the same numbers and the wording rules; rejections say why."""
-    before, after = _numbers(original), _numbers(polished)
+    """Same numbers in the same order, same negatives and the wording rules; rejections say why."""
+    before, after = _number_list(original), _number_list(polished)
     if not polished.strip():
         logger.warning("Polish rejected: empty paragraph")
     elif before != after:
-        logger.warning("Polish rejected: lost %s, added %s", sorted(before - after), sorted(after - before))
+        logger.warning("Polish rejected: lost %s, added %s, or the order changed",
+                       sorted(set(before) - set(after)), sorted(set(after) - set(before)))
+    elif _polarity(original) != _polarity(polished):
+        logger.warning("Polish rejected: a word such as 'not' or 'only' was added or removed")
     elif not wording_ok(polished):
         logger.warning("Polish rejected: wording rules")
     else:
@@ -259,17 +295,22 @@ def _same_content(original: str, polished: str) -> bool:
     return False
 
 
-def polish_paragraphs(paragraphs: list[str], settings: Settings, corpus: dict[str, Citation]) -> list[str]:
-    """Polished wording, or the original paragraphs if anything fails a check."""
-    def check(answer: PolishedLetter) -> bool:
-        pairs = list(zip(paragraphs, answer.paragraphs))
-        return len(answer.paragraphs) == len(paragraphs) and all(
-            _same_content(a, b) and text_citations_ok(b, corpus) for a, b in pairs
-        )
+def polish_paragraphs(paragraphs: list[str], settings: Settings, corpus: dict[str, Citation],
+                      locked: frozenset[str] = frozenset()) -> list[str]:
+    """Polish the connecting wording of a letter.
 
-    prompt = f"{POLISH_RULES}\nPARAGRAPHS (JSON):\n{json.dumps(paragraphs, ensure_ascii=False)}"
+    `locked` paragraphs carry the engine's legal result. They are never sent to the model or changed. Any other
+    paragraph that fails a check keeps its original wording. Raises limits.LiveAIBlocked if no call may be made.
+    """
+    free = [p for p in paragraphs if p not in locked]
+    if not free:
+        return paragraphs
+    prompt = f"{POLISH_RULES}\nPARAGRAPHS (JSON):\n{json.dumps(free, ensure_ascii=False)}"
     try:
-        return generate(prompt, PolishedLetter, settings, check).paragraphs
+        answer = generate(prompt, PolishedLetter, settings, lambda a: len(a.paragraphs) == len(free))
     except LLMError as exc:
         logger.warning("Letter polish unavailable: %s", exc)
         return paragraphs
+    checked = iter(new if _same_content(old, new) and text_citations_ok(new, corpus) else old
+                   for old, new in zip(free, answer.paragraphs))
+    return [p if p in locked else next(checked) for p in paragraphs]

@@ -1,0 +1,50 @@
+{
+  "case_id": "bereavement-2027",
+  "title": "The Patil family",
+  "disclaimer": "SAMPLE - FICTIONAL, set in January 2027",
+  "as_of_date": "2027-01-15",
+  "deceased": {
+    "name": "Suresh Mahadev Patil", "dob": "1981-08-19", "pan": "ABCPP5678K",
+    "date_of_death": "2027-01-05", "religion": "Hindu", "gender": "male",
+    "place_of_death": "Nashik", "will": "none"
+  },
+  "heirs": [
+    {"name": "Meena", "relation": "widow", "age": 41},
+    {"name": "Rohan", "relation": "son", "age": 19}
+  ],
+  "dispute_among_heirs": false,
+  "accounts": [
+    {
+      "account_id": "P", "bank_name": "Bharat Commercial Bank", "bank_type": "commercial",
+      "amount": 350000, "components": {"savings": 350000},
+      "nominee": null, "name_on_record": "SURESH MAHADEV PATIL",
+      "pan_on_record": "ABCPP5678K", "dob_on_record": "1981-08-19",
+      "claim": {
+        "documents_submitted": ["ANNEX_I_B", "DEATH_CERTIFICATE", "CLAIMANT_OVD", "ANNEX_I_C", "ANNEX_I_D", "ANNEX_I_E_OR_LEGAL_HEIR_CERTIFICATE"],
+        "documents_complete_on": "2027-01-14",
+        "settled_on": null,
+        "delay_attributable_to_bank": true,
+        "bank_demands": [],
+        "bank_remark": ""
+      }
+    }
+  ],
+  "loan": {
+    "lender": "FinTrust Digital NBFC", "sourced_via": "fintech app",
+    "sanctioned_on": "2026-02-02", "sanctioned_amount": 120000,
+    "kfs_charge_codes": ["PROCESSING_FEE", "BOUNCE_CHARGE"],
+    "credit_life": null,
+    "co_borrowers": [], "guarantors": [],
+    "demand": {
+      "notice_date": "2027-01-11", "demanded_from": "Meena", "total": 96000,
+      "principal": 84000, "interest": 6500,
+      "charges": [{"code": "FIELD_VISIT", "label": "Field Visit Charge", "amount": 5500}]
+    },
+    "recovery_events": [
+      {"kind": "CALL", "on": "2027-01-09", "at": "11:30", "description": "Recovery agent called Meena at 11:30 AM on 9 January"},
+      {"kind": "VISIT", "on": "2027-01-12", "at": "10:00", "description": "Recovery agent visited Meena's home at 10:00 AM on 12 January"}
+    ]
+  },
+  "grievance_date": "2027-01-15",
+  "not_sure": ["co_borrower"]
+}

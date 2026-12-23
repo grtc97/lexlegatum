@@ -70,10 +70,12 @@ def test_identity_weak_name_needs_review(other):
     assert result.verdict == ds.NEEDS_REVIEW
 
 
-def test_unresolved_name_does_not_reach_full_readiness(case):
+def test_unresolved_name_stops_for_a_human(case):
     accounts = [a.model_copy(update={"name_on_record": "SURESH K. DESHMUKH"}) for a in case.accounts]
     result = engine.run_case(case.model_copy(update={"accounts": accounts}), BANK_RATE)
-    assert result.readiness_after == 80
+    assert result.identity[0].verdict == ds.NEEDS_REVIEW
+    assert result.hitl and not result.drafting_allowed and result.readiness_after is None
+    assert "proof is needed" in result.get("HITL-01").conclusion
 
 
 # T2 Account A
@@ -279,6 +281,85 @@ def test_new_recovery_rules_apply_from_2027(case):
     event = case.loan.recovery_events[0].model_copy(update={"on": date(2027, 1, 2)})
     loan = case.loan.model_copy(update={"recovery_events": [event]})
     assert engine.recovery_conduct(loan).citation_ids == ["RBI-REC27"]
+    text = corpus.load_corpus()["RBI-REC27"].verbatim_text
+    assert "between 08:00 hours and 19:00 hours" in text and "bereavement in the family" in text
+
+
+# Bereavement (RBI 2027, para 100Y(6))
+def bereaved(case, died, *events, until=None, signed=False):
+    """The golden case moved to 2027, with the given (kind, date, time) contacts."""
+    contacts = [case.loan.recovery_events[0].model_copy(update={"kind": k, "on": d, "at": t}) for k, d, t in events]
+    loan = case.loan.model_copy(update={"recovery_events": contacts, "co_borrowers": ["Sunita"] if signed else []})
+    deceased = case.deceased.model_copy(update={"date_of_death": died})
+    return engine.run_case(case.model_copy(update={"loan": loan, "deceased": deceased, "bereavement_until": until}),
+                           BANK_RATE)
+
+
+NOON = time(12, 0)
+
+
+def test_contact_during_bereavement_is_flagged(case):
+    outcome = bereaved(case, date(2027, 1, 5), ("CALL", date(2027, 1, 10), NOON), ("VISIT", date(2027, 1, 12), NOON))
+    found = outcome.get("LOAN-06")
+    assert found.citation_ids == ["RBI-REC27"]
+    assert found.outputs["contact_dates"] == [date(2027, 1, 10), date(2027, 1, 12)]
+    assert "5 days after the death" in found.conclusion and "set no number of days" in found.conclusion
+    assert outcome.get("LOAN-05") is None  # polite, in-hours contact is not a counted breach
+
+
+@pytest.mark.parametrize("died,contact,flagged", [
+    (date(2026, 12, 20), date(2026, 12, 31), False),  # before the rules start
+    (date(2026, 12, 20), date(2027, 1, 1), True),  # first day of the rules
+    (date(2027, 1, 5), date(2027, 1, 5), True),  # day of the death
+    (date(2027, 1, 5), date(2027, 2, 4), True),  # last day of our period
+    (date(2027, 1, 5), date(2027, 2, 5), False),
+    (date(2027, 1, 5), date(2027, 1, 4), False),  # before the death
+])
+def test_bereavement_dates(case, died, contact, flagged):
+    assert (bereaved(case, died, ("CALL", contact, NOON)).get("LOAN-06") is not None) is flagged
+
+
+def test_family_can_set_the_bereavement_period(case):
+    call = ("CALL", date(2027, 2, 20), NOON)
+    assert bereaved(case, date(2027, 1, 5), call).get("LOAN-06") is None
+    longer = bereaved(case, date(2027, 1, 5), call, until=date(2027, 2, 28)).get("LOAN-06")
+    assert "the period the family gave" in longer.conclusion
+
+
+def test_bereavement_wording_depends_on_who_signed(case):
+    call = ("CALL", date(2027, 1, 10), NOON)
+    assert "a lawyer should confirm" in bereaved(case, date(2027, 1, 5), call).get("LOAN-06").conclusion
+    assert "a lawyer should confirm" not in bereaved(case, date(2027, 1, 5), call, signed=True).get("LOAN-06").conclusion
+
+
+def test_visit_hours_apply_only_from_2027(case):
+    late = time(21, 0)
+    assert bereaved(case, date(2026, 6, 1), ("VISIT", date(2026, 12, 1), late)).get("LOAN-05") is None
+    new = bereaved(case, date(2026, 6, 1), ("VISIT", date(2027, 1, 10), late)).get("LOAN-05")
+    assert new.outputs["breaches"] == ["VISIT_OUTSIDE_HOURS"]
+
+
+def test_2027_sample_case():
+    outcome = engine.run_case(load_case(config.BEREAVEMENT_PATH), BANK_RATE)
+    found = outcome.get("LOAN-06")
+    assert found.outputs["contact_dates"] == [date(2027, 1, 9), date(2027, 1, 12)]
+    assert "4 days after the death) and a visit" in found.conclusion
+    assert outcome.get("LOAN-05") is None and outcome.get("LOAN-04") is None and not outcome.hitl
+    assert outcome.get("LOAN-01").outputs["estate_only_max"] == 90_500
+    entries = corpus.load_corpus()
+    assert all(not corpus.unknown_citations(r.citation_ids, entries) for r in outcome.results)
+
+
+def test_no_insurance_wording_without_cover(case):
+    without = load_case(config.BEREAVEMENT_PATH).with_co_borrower("Meena", True)
+    liable = engine.run_case(without, BANK_RATE).get("LOAN-02")
+    assert "₹90,500" in liable.conclusion and "insurance" not in liable.conclusion + liable.action_required
+    covered = engine.run_case(case.with_co_borrower("Sunita", True), BANK_RATE).get("LOAN-02")
+    assert "before any insurance payment" in covered.conclusion
+
+
+def test_golden_case_has_no_bereavement_finding(outcome):
+    assert outcome.get("LOAN-06") is None
 
 
 # T10 ombudsman
@@ -402,6 +483,6 @@ def test_pi_exposure_bad_file_raises_clear_error(tmp_path):
         ds.summarize_pi_exposure(bad, date(2026, 11, 29), BANK_RATE)
 
 
-def test_bad_bank_rate_falls_back(monkeypatch):
-    monkeypatch.setenv("BANK_RATE", "abc")
-    assert config.get_settings().bank_rate == config.DEFAULT_BANK_RATE
+def test_bad_timeout_setting_falls_back(monkeypatch):
+    monkeypatch.setenv("LLM_TIMEOUT_S", "abc")
+    assert config.get_settings().llm_timeout_s == 15

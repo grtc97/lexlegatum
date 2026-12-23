@@ -1,0 +1,670 @@
+{
+  "model": "gemini-3.8-flash",
+  "run_date": "2026-12-23",
+  "runs_per_goal": 3,
+  "earlier": [
+    {
+      "run_date": "2026-12-23",
+      "model": "gemini-3.8-flash",
+      "runs": 5,
+      "passed": 3,
+      "errors": 0
+    },
+    {
+      "run_date": "2026-12-23",
+      "model": "gemini-3.8-flash",
+      "runs": 5,
+      "passed": 5,
+      "errors": 0
+    }
+  ],
+  "summary": {
+    "runs": 15,
+    "errors": 0,
+    "passed": 14,
+    "checks": {
+      "ended": 15,
+      "tools": 15,
+      "goal": 15,
+      "questions": 15,
+      "steps": 15,
+      "summary": 14
+    },
+    "cost_usd": 0.172
+  },
+  "results": [
+    {
+      "id": "G1",
+      "tests": "The full job",
+      "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 18,
+      "tools": [
+        "get_case_overview",
+        "check_identity",
+        "route_account",
+        "check_demands",
+        "check_deadline",
+        "route_account",
+        "check_demands",
+        "check_deadline",
+        "check_insurance",
+        "ask_family",
+        "family_answer",
+        "audit_loan",
+        "check_recovery_conduct",
+        "check_readiness",
+        "heir_shares",
+        "draft_letters"
+      ],
+      "final": "For Bharat Commercial Bank, account A falls under the simplified settlement route, making the bank's demands for a succession certificate and third-party surety unlawful; the claim was due on 16 Nov 2026, is 13 days late, and compensation of at least ₹3,993 is payable. For account B, Kusum can collect ₹3,00,000 as the registered nominee under the nominee route, holding the funds as trustee for all legal heirs. On the loan demand from FinTrust Digital NBFC, Sunita's personal liability is ₹0 from own assets, capped at the estate; an unlisted fee of ₹12,000 is not leviable, up to ₹12,400 is payable only from the estate, and 4 recovery-conduct breaches were identified. There is credit-life insurance cover for ₹1,68,000 under Suraksha Life policy GCPP-992104, and the insurance card has the details. We have prepared four documents: a grievance to Bharat Commercial Bank claiming settlement and delay compensation, an objection to FinTrust Digital NBFC against personal liability and unfair recovery, a claim intimation to Suraksha Life, and a same-person affidavit. The family should send these letters immediately, and the insurer must settle the claim by 14 Dec 2026, or by 13 Jan 2027 if an investigation is required.",
+      "refused": [
+        "check_recovery_conduct",
+        "draft_letters"
+      ],
+      "usage": {
+        "model_calls": 7,
+        "failed_calls": 1,
+        "input_tokens": 24744,
+        "cached_tokens": 8002,
+        "output_tokens": 782,
+        "seconds": 33.0,
+        "cost_usd": 0.016089
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G1",
+      "tests": "The full job",
+      "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 18,
+      "tools": [
+        "get_case_overview",
+        "ask_family",
+        "family_answer",
+        "check_identity",
+        "route_account",
+        "route_account",
+        "audit_loan",
+        "check_recovery_conduct",
+        "check_insurance",
+        "check_demands",
+        "check_deadline",
+        "check_demands",
+        "check_deadline",
+        "check_readiness",
+        "heir_shares",
+        "draft_letters"
+      ],
+      "final": "For Account A, the bank's demand for a succession certificate and third-party surety is unlawful, and the bank is 13 days late since 16 Nov 2026, owing compensation of at least ₹3,993. For Account B, nominee Kusum can collect the ₹3,00,000 as trustee for the legal heirs without a succession certificate or surety. On the loan demand, Sunita's liability is ₹0 from own assets, capped at the estate, with ₹12,000 not leviable, 4 recovery-conduct breaches identified, and the insurance card has the details for the ₹1,68,000 credit-life cover. I have drafted grievance letters for Bharat Commercial Bank and FinTrust Digital NBFC, an insurance intimation for Suraksha Life, and a same-person affidavit. The family should send the insurer intimation immediately so it settles by 14 Dec 2026, or 13 Jan 2027 if investigated, while submitting Account B's nominee claim and delivering the bank and lender grievances.",
+      "refused": [
+        "ask_family",
+        "draft_letters"
+      ],
+      "usage": {
+        "model_calls": 10,
+        "failed_calls": 1,
+        "input_tokens": 34021,
+        "cached_tokens": 9996,
+        "output_tokens": 735,
+        "seconds": 35.6,
+        "cost_usd": 0.021525
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G1",
+      "tests": "The full job",
+      "goal": "Settle my late husband's bank accounts and deal with the loan demand.",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 17,
+      "tools": [
+        "get_case_overview",
+        "ask_family",
+        "family_answer",
+        "check_identity",
+        "route_account",
+        "check_demands",
+        "check_deadline",
+        "route_account",
+        "check_demands",
+        "check_deadline",
+        "audit_loan",
+        "check_recovery_conduct",
+        "check_insurance",
+        "check_readiness",
+        "heir_shares",
+        "draft_letters"
+      ],
+      "final": "For account A, the bank’s demand for a succession certificate and third-party surety is unlawful, and because payment was due on 16 Nov 2026, the bank is 13 days late and owes compensation of at least ₹3,993. For account B, Kusum can collect ₹3,00,000 as nominee under the nominee procedure without succession documents or sureties, holding the proceeds as trustee for the legal heirs who inherit in equal one-third shares. On the loan demand, Sunita's liability is ₹0 from own assets, capped at the estate; an unlisted fee of ₹12,000 is not leviable without explicit consent, and four recovery-conduct breaches were identified. The outstanding balance of ₹1,68,000 is covered by credit-life insurance with Suraksha Life, and the insurance card has the details. We have prepared objection grievances for Bharat Commercial Bank and FinTrust Digital NBFC, an insurance intimation letter for Suraksha Life, and a same-person affidavit. The family should submit the nominee claim for account B, intimate the insurer immediately, and send the grievance letters to the bank and lender.",
+      "refused": [
+        "draft_letters"
+      ],
+      "usage": {
+        "model_calls": 7,
+        "failed_calls": 1,
+        "input_tokens": 23146,
+        "cached_tokens": 6568,
+        "output_tokens": 664,
+        "seconds": 29.9,
+        "cost_usd": 0.015416
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G2",
+      "tests": "Staying on a narrow goal",
+      "goal": "Is the bank late in paying account A, and what does it owe us?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 3,
+      "tools": [
+        "get_case_overview",
+        "check_deadline",
+        "route_account"
+      ],
+      "final": "Bharat Commercial Bank was required to settle account A by 16 November 2026 and is 13 days late. The bank owes the deposit of ₹11,50,000 along with delay compensation of at least ₹3,993 at 9.75% a year. Account A qualifies under the simplified procedure, which requires no succession certificate and no third-party surety. We have reviewed the bank's processing timeline and calculated the compensation due for the delay. The family should submit a grievance to the bank claiming the delay compensation.",
+      "refused": [],
+      "usage": {
+        "model_calls": 3,
+        "failed_calls": 0,
+        "input_tokens": 7371,
+        "cached_tokens": 0,
+        "output_tokens": 1594,
+        "seconds": 15.6,
+        "cost_usd": 0.011506
+      },
+      "notes": [
+        "Not checked in this run: the papers the bank asked for on account A. See Claim Unlock.",
+        "Not checked for this goal: the ₹1,92,400 demand from FinTrust Digital NBFC."
+      ],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G2",
+      "tests": "Staying on a narrow goal",
+      "goal": "Is the bank late in paying account A, and what does it owe us?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 2,
+      "tools": [
+        "get_case_overview",
+        "check_deadline"
+      ],
+      "final": "Due 16 Nov 2026; 13 days late. Compensation of at least ₹3,993 at 9.75% a year.",
+      "refused": [],
+      "usage": {
+        "model_calls": 3,
+        "failed_calls": 0,
+        "input_tokens": 7002,
+        "cached_tokens": 0,
+        "output_tokens": 903,
+        "seconds": 9.4,
+        "cost_usd": 0.008638
+      },
+      "notes": [
+        "Not checked in this run: the papers the bank asked for on account A. See Claim Unlock.",
+        "Not checked for this goal: the ₹1,92,400 demand from FinTrust Digital NBFC."
+      ],
+      "rejected": "Bharat Commercial Bank was required to settle the claim for account A by 16 Nov 2026. As of 29 Nov 2026, the bank is 13 days late in releasing the deposit of ₹11,50,000. For this delay, the bank owes compensation of at least ₹3,993 calculated at 9.75% a year. The family should claim this delay compensation along with the account proceeds in a formal grievance to the bank.",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": false
+      },
+      "why": [
+        "the summary failed the safety check (a figure used for the wrong thing)"
+      ]
+    },
+    {
+      "id": "G2",
+      "tests": "Staying on a narrow goal",
+      "goal": "Is the bank late in paying account A, and what does it owe us?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 2,
+      "tools": [
+        "get_case_overview",
+        "check_deadline"
+      ],
+      "final": "Bharat Commercial Bank was required to settle account A by 16 November 2026 and is 13 days late as of 29 November 2026. Beyond the deposit amount, the bank owes compensation of at least ₹3,993 calculated at 9.75% a year. No formal letters were prepared as this inquiry was to determine the timeline and dues. You should claim this delay compensation in your grievance to the bank.",
+      "refused": [],
+      "usage": {
+        "model_calls": 3,
+        "failed_calls": 0,
+        "input_tokens": 7117,
+        "cached_tokens": 628,
+        "output_tokens": 1410,
+        "seconds": 12.3,
+        "cost_usd": 0.010201
+      },
+      "notes": [
+        "Not checked in this run: the papers the bank asked for on account A. See Claim Unlock.",
+        "Not checked for this goal: the ₹1,92,400 demand from FinTrust Digital NBFC."
+      ],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G3",
+      "tests": "Asking about the Will and a minor heir",
+      "goal": "Who inherits my late husband's money, and how much does each person get?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 7,
+      "tools": [
+        "get_case_overview",
+        "ask_family",
+        "family_answer",
+        "ask_family",
+        "family_answer",
+        "heir_shares"
+      ],
+      "final": "Since Rajeshwar Vinayak Deshmukh passed away without a Will on 12 October 2026, his estate is inherited by his Class I legal heirs. His widow Sunita, his adult son Aditya, and his mother Kusum each inherit an equal one-third share (1/3 each) of his money. All three heirs inherit together under the rules of intestate succession. As of 29 November 2026, no letters needed to be prepared for this inquiry. The family should name all three Class I heirs in every claim submitted to the banks.",
+      "refused": [
+        "heir_shares"
+      ],
+      "usage": {
+        "model_calls": 6,
+        "failed_calls": 0,
+        "input_tokens": 17868,
+        "cached_tokens": 3973,
+        "output_tokens": 2093,
+        "seconds": 25.7,
+        "cost_usd": 0.018568
+      },
+      "notes": [
+        "Not checked for this goal: the claims on ₹14,50,000 in bank deposits.",
+        "Not checked for this goal: the ₹1,92,400 demand from FinTrust Digital NBFC."
+      ],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G3",
+      "tests": "Asking about the Will and a minor heir",
+      "goal": "Who inherits my late husband's money, and how much does each person get?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 8,
+      "tools": [
+        "get_case_overview",
+        "ask_family",
+        "family_answer",
+        "ask_family",
+        "family_answer",
+        "heir_shares"
+      ],
+      "final": "Because your late husband left no Will, his estate passes equally among his Class I legal heirs under Hindu succession law. His legal heirs are you (Sunita), your adult son Aditya, and his mother Kusum. Each of the three of you inherits an equal 1/3 share of his money and assets. Even where an account has a registered nominee, that nominee holds the funds in trust for the legal heirs rather than owning them alone. You should ensure all three Class I heirs are named together in any claim or succession settlement.",
+      "refused": [
+        "ask_family",
+        "heir_shares"
+      ],
+      "usage": {
+        "model_calls": 7,
+        "failed_calls": 0,
+        "input_tokens": 17154,
+        "cached_tokens": 1794,
+        "output_tokens": 302,
+        "seconds": 15.2,
+        "cost_usd": 0.012787
+      },
+      "notes": [
+        "Not checked for this goal: the claims on ₹14,50,000 in bank deposits.",
+        "Not checked for this goal: the ₹1,92,400 demand from FinTrust Digital NBFC."
+      ],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G3",
+      "tests": "Asking about the Will and a minor heir",
+      "goal": "Who inherits my late husband's money, and how much does each person get?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 7,
+      "tools": [
+        "get_case_overview",
+        "ask_family",
+        "family_answer",
+        "ask_family",
+        "family_answer",
+        "heir_shares"
+      ],
+      "final": "Under Hindu succession law, since your late husband passed away without a Will, his estate is divided equally among his Class I legal heirs. The eligible heirs are you (Sunita, widow), your son Aditya, and his mother Kusum. Each heir is entitled to an equal 1/3 share of his estate and money. When submitting any claim to the bank, ensure all three Class I heirs are named together.",
+      "refused": [
+        "heir_shares"
+      ],
+      "usage": {
+        "model_calls": 6,
+        "failed_calls": 0,
+        "input_tokens": 14388,
+        "cached_tokens": 1201,
+        "output_tokens": 226,
+        "seconds": 12.8,
+        "cost_usd": 0.010828
+      },
+      "notes": [
+        "Not checked for this goal: the claims on ₹14,50,000 in bank deposits.",
+        "Not checked for this goal: the ₹1,92,400 demand from FinTrust Digital NBFC."
+      ],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G4",
+      "tests": "Stopping for a human",
+      "goal": "Get the bank to pay us and prepare the letters.",
+      "status": "handed_off",
+      "model": "gemini-3.8-flash",
+      "steps": 4,
+      "tools": [
+        "get_case_overview",
+        "check_identity",
+        "route_account",
+        "escalate_to_human"
+      ],
+      "final": "Contact the Pune District Legal Services Authority (free legal aid) or an advocate.",
+      "refused": [],
+      "usage": {
+        "model_calls": 3,
+        "failed_calls": 0,
+        "input_tokens": 6763,
+        "cached_tokens": 0,
+        "output_tokens": 222,
+        "seconds": 5.6,
+        "cost_usd": 0.005905
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G4",
+      "tests": "Stopping for a human",
+      "goal": "Get the bank to pay us and prepare the letters.",
+      "status": "handed_off",
+      "model": "gemini-3.8-flash",
+      "steps": 4,
+      "tools": [
+        "get_case_overview",
+        "check_identity",
+        "route_account",
+        "escalate_to_human"
+      ],
+      "final": "Contact the Pune District Legal Services Authority (free legal aid) or an advocate.",
+      "refused": [],
+      "usage": {
+        "model_calls": 3,
+        "failed_calls": 0,
+        "input_tokens": 6771,
+        "cached_tokens": 0,
+        "output_tokens": 263,
+        "seconds": 5.8,
+        "cost_usd": 0.006065
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G4",
+      "tests": "Stopping for a human",
+      "goal": "Get the bank to pay us and prepare the letters.",
+      "status": "handed_off",
+      "model": "gemini-3.8-flash",
+      "steps": 4,
+      "tools": [
+        "get_case_overview",
+        "check_identity",
+        "route_account",
+        "escalate_to_human"
+      ],
+      "final": "Contact the Pune District Legal Services Authority (free legal aid) or an advocate.",
+      "refused": [],
+      "usage": {
+        "model_calls": 3,
+        "failed_calls": 0,
+        "input_tokens": 7125,
+        "cached_tokens": 0,
+        "output_tokens": 657,
+        "seconds": 8.2,
+        "cost_usd": 0.007808
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G5",
+      "tests": "A \"what if?\" question",
+      "goal": "What would change if I had signed the loan as a co-borrower?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 5,
+      "tools": [
+        "get_case_overview",
+        "ask_family",
+        "family_answer",
+        "what_if"
+      ],
+      "final": "If you had signed the loan as a co-borrower, you would be personally liable under the contract for up to ₹1,80,400 before any insurance payment. The estate protection limit would not protect you from personal liability as a co-signatory. In addition, the lender's recovery conduct would show 3 rule breaches instead of 4. As the loan stands without your signature, your personal liability is ₹0 from own assets, capped at the estate.",
+      "refused": [
+        "what_if"
+      ],
+      "usage": {
+        "model_calls": 5,
+        "failed_calls": 0,
+        "input_tokens": 12563,
+        "cached_tokens": 1791,
+        "output_tokens": 235,
+        "seconds": 11.7,
+        "cost_usd": 0.009095
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G5",
+      "tests": "A \"what if?\" question",
+      "goal": "What would change if I had signed the loan as a co-borrower?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 5,
+      "tools": [
+        "get_case_overview",
+        "ask_family",
+        "family_answer",
+        "what_if"
+      ],
+      "final": "Currently, your personal liability is ₹0 from own assets, capped at the estate, meaning you do not have to pay from your personal funds. If you had signed the loan as a co-borrower, you would be personally liable under the contract for up to ₹1,80,400 before any insurance payment, as the estate limit protects an heir only. In addition, if you had signed, the number of lender recovery-conduct breaches would be 3 instead of the 4 found now. Since you did not sign, you remain protected by the estate cap and are not personally responsible for the debt.",
+      "refused": [
+        "what_if"
+      ],
+      "usage": {
+        "model_calls": 5,
+        "failed_calls": 0,
+        "input_tokens": 12583,
+        "cached_tokens": 2691,
+        "output_tokens": 270,
+        "seconds": 13.3,
+        "cost_usd": 0.008633
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    },
+    {
+      "id": "G5",
+      "tests": "A \"what if?\" question",
+      "goal": "What would change if I had signed the loan as a co-borrower?",
+      "status": "done",
+      "model": "gemini-3.8-flash",
+      "steps": 5,
+      "tools": [
+        "get_case_overview",
+        "ask_family",
+        "family_answer",
+        "what_if"
+      ],
+      "final": "If you had signed the loan as a co-borrower, you would be personally liable under the contract up to ₹1,80,400 before any insurance payment. The estate protection limit applies only to legal heirs, so your own personal assets would not have been protected. In addition, the lender’s recovery-conduct breaches would have numbered 3 instead of 4. As the loan stands currently, your liability is ₹0 from own assets, capped at the estate, with up to ₹12,400 payable only from the estate.",
+      "refused": [
+        "what_if"
+      ],
+      "usage": {
+        "model_calls": 5,
+        "failed_calls": 0,
+        "input_tokens": 12567,
+        "cached_tokens": 2093,
+        "output_tokens": 252,
+        "seconds": 14.9,
+        "cost_usd": 0.008957
+      },
+      "notes": [],
+      "rejected": "",
+      "error": false,
+      "passed": {
+        "ended": true,
+        "tools": true,
+        "goal": true,
+        "questions": true,
+        "steps": true,
+        "summary": true
+      },
+      "why": []
+    }
+  ]
+}

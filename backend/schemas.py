@@ -46,7 +46,20 @@ class Deceased(Strict):
 class Heir(Strict):
     name: str
     relation: str
-    age: int = Field(ge=0)
+    age: int | None = Field(None, ge=0)
+    adult: bool | None = None  # used only when the age is not known
+
+    @property
+    def is_adult(self) -> bool | None:
+        """True or False, or None if not known."""
+        return self.adult if self.age is None else self.age >= 18
+
+    @property
+    def age_text(self) -> str:
+        """Age in words, for screens and documents."""
+        if self.age is not None:
+            return str(self.age)
+        return {True: "adult", False: "under 18", None: "age not known"}[self.adult]
 
 
 class Claim(Strict):
@@ -56,6 +69,7 @@ class Claim(Strict):
     delay_attributable_to_bank: bool = True
     bank_demands: list[str] = []
     bank_remark: str = ""
+    grievance_date: date | None = None  # when the family complained to this bank
 
 
 class Account(Strict):
@@ -125,6 +139,7 @@ class Loan(Strict):
     guarantors: list[str] = []
     demand: LoanDemand
     recovery_events: list[RecoveryEvent] = []
+    grievance_date: date | None = None  # when the family complained to this lender
 
 
 class CaseFile(Strict):
@@ -138,15 +153,36 @@ class CaseFile(Strict):
     dispute_note: str = ""
     accounts: list[Account] = []
     loan: Loan | None = None
+    other_loans: list[Loan] = []
     grievance_date: date | None = None
+    bereavement_until: date | None = None  # the family's own date, if they give one
+    applicant: str = ""  # who signs the bank letters; empty means the person the lender asks, or the first heir
+    not_sure: list[str] = []  # facts the family does not know yet; names are explained in backend/family_facts.py
 
-    def with_co_borrower(self, name: str, enabled: bool) -> "CaseFile":
-        """Return a copy with `name` added to or removed from the loan's co-borrowers."""
-        if self.loan is None:
-            return self
-        others = [n for n in self.loan.co_borrowers if n != name]
-        loan = self.loan.model_copy(update={"co_borrowers": others + [name] if enabled else others})
-        return self.model_copy(update={"loan": loan})
+    @model_validator(mode="after")
+    def _loans_are_distinct(self) -> "CaseFile":
+        names = [loan.lender for loan in self.loans]
+        if self.other_loans and self.loan is None:
+            raise ValueError("other_loans needs a first loan")
+        if len(set(names)) != len(names):
+            raise ValueError("give each loan a different lender name")
+        return self
+
+    @property
+    def loans(self) -> list[Loan]:
+        """Every loan, the main one first."""
+        return ([self.loan] if self.loan else []) + self.other_loans
+
+    def with_co_borrower(self, name: str, enabled: bool, lender: str | None = None) -> "CaseFile":
+        """Return a copy with `name` added to or removed from the co-borrowers of one lender's loan, or of every loan."""
+        def updated(loan: Loan) -> Loan:
+            if lender not in (None, loan.lender):
+                return loan
+            others = [n for n in loan.co_borrowers if n != name]
+            return loan.model_copy(update={"co_borrowers": others + [name] if enabled else others})
+
+        return self.model_copy(update={"loan": updated(self.loan) if self.loan else None,
+                                       "other_loans": [updated(loan) for loan in self.other_loans]})
 
 
 class RuleResult(Strict):
@@ -181,12 +217,19 @@ class CaseOutcome(Strict):
     hitl: bool = False
     drafting_allowed: bool = True
 
-    def get(self, rule_id: str, account_id: str | None = None) -> RuleResult | None:
-        """Return the first result for a rule, optionally for one account."""
+    def get(self, rule_id: str, account_id: str | None = None, lender: str | None = None) -> RuleResult | None:
+        """Return the first result for a rule, optionally for one account or one lender."""
         for result in self.results:
-            if result.rule_id == rule_id and account_id in (None, result.facts_used.get("account_id")):
+            facts = result.facts_used
+            if (result.rule_id == rule_id and account_id in (None, facts.get("account_id"))
+                    and lender in (None, facts.get("lender"))):
                 return result
         return None
+
+    def ombudsman_for(self, institution: str) -> RuleResult | None:
+        """Ombudsman dates for one bank or lender, or the shared dates if all complaints went on the same day."""
+        dates = [r for r in self.results if r.rule_id == "OMB-01"]
+        return next((r for r in dates if r.facts_used.get("institution", institution) == institution), None)
 
 
 def load_case(path: Path) -> CaseFile:

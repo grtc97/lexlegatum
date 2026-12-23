@@ -5,6 +5,8 @@ _CSS = """
 <style>
 :root { --navy: #1B365D; --brass: #C29B3A; --text: #1F2937; --muted: #5B6675; --panel: #F4F6F9; }
 h1, h2, h3 { color: var(--navy); }
+/* Streamlit outlines the whole page while the arrow keys scroll it. Buttons and fields keep their own outline. */
+[data-testid="stMain"]:focus-visible::before { box-shadow: none !important; }
 div[data-testid="stMetric"] { background: #fff; border: 1px solid #E1E6ED; border-top: 3px solid var(--brass);
   border-radius: 8px; padding: 12px 16px; }
 div[data-testid="stMetricValue"] { font-size: 1.45rem; line-height: 1.3; }

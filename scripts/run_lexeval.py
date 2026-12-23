@@ -49,7 +49,7 @@ def _lexlegatum(question: dict, settings: config.Settings, corpus: dict) -> dict
         return {**blank, "lexlegatum_grade": "error", "lexlegatum_reason": str(exc)}
     blank["lexlegatum_facts"] = facts.model_dump(exclude_defaults=True)
     try:
-        solved = lexeval.solve_lexeval_question(facts, settings.bank_rate, corpus)
+        solved = lexeval.solve_lexeval_question(facts, None, corpus)
     except lexeval.LexEvalError as exc:
         return {**blank, "lexlegatum_grade": "wrong", "lexlegatum_reason": str(exc)}
     return {**blank, "lexlegatum_answer": solved["answer"], "lexlegatum_rule_id": solved["rule_id"],
@@ -100,7 +100,7 @@ def main() -> int:
     parser.add_argument("--fresh", action="store_true")
     parser.add_argument("--plain-only", action="store_true")
     args = parser.parse_args()
-    settings = config.get_settings()
+    settings = config.owner_settings()
     config.setup_logging(settings.log_level)
     logging.getLogger("httpx").setLevel(logging.WARNING)
     corpus = load_corpus()

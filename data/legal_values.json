@@ -1,0 +1,116 @@
+{
+  "about": "Legal limits and rates with start and end dates. RBI reviews the Bank Rate about every two months: after each change, close the last period and add a new one.",
+  "checked_on": "2026-12-23",
+  "values": {
+    "bank_rate": {
+      "unit": "percent a year",
+      "periods": [
+        {
+          "value": "5.50",
+          "from": "2025-12-05",
+          "to": "2026-10-06",
+          "source": "RBI circular of 5 Dec 2025, as stated in RBI/2026-27/283",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13728&Mode=0"
+        },
+        {
+          "value": "5.75",
+          "from": "2026-10-07",
+          "to": "2026-12-03",
+          "source": "RBI/2026-27/283, 7 Oct 2026",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13728&Mode=0"
+        },
+        {
+          "value": "6.25",
+          "from": "2026-12-04",
+          "to": null,
+          "source": "RBI/2026-27/324, 4 Dec 2026",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13777&Mode=0"
+        }
+      ]
+    },
+    "compensation_margin": {
+      "unit": "percentage points above the Bank Rate",
+      "periods": [
+        {
+          "value": "4",
+          "from": "2026-03-31",
+          "to": null,
+          "source": "RBI Settlement of Claims in respect of Deceased Customers of Banks Directions, 2025, para 33; to be implemented by 31 Mar 2026 (para 5)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901&Mode=0"
+        }
+      ]
+    },
+    "simplified_limit_commercial": {
+      "unit": "rupees",
+      "periods": [
+        {
+          "value": "1500000",
+          "from": "2026-03-31",
+          "to": null,
+          "source": "RBI Settlement of Claims in respect of Deceased Customers of Banks Directions, 2025, para 7(h); to be implemented by 31 Mar 2026 (para 5)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901&Mode=0"
+        }
+      ]
+    },
+    "simplified_limit_cooperative": {
+      "unit": "rupees",
+      "periods": [
+        {
+          "value": "500000",
+          "from": "2026-03-31",
+          "to": null,
+          "source": "RBI Settlement of Claims in respect of Deceased Customers of Banks Directions, 2025, para 7(h); to be implemented by 31 Mar 2026 (para 5)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901&Mode=0"
+        }
+      ]
+    },
+    "settlement_days": {
+      "unit": "calendar days",
+      "periods": [
+        {
+          "value": "15",
+          "from": "2026-03-31",
+          "to": null,
+          "source": "RBI Settlement of Claims in respect of Deceased Customers of Banks Directions, 2025, para 31; to be implemented by 31 Mar 2026 (para 5)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901&Mode=0"
+        }
+      ]
+    },
+    "locker_penalty_per_day": {
+      "unit": "rupees a day",
+      "periods": [
+        {
+          "value": "5000",
+          "from": "2026-03-31",
+          "to": null,
+          "source": "RBI Settlement of Claims in respect of Deceased Customers of Banks Directions, 2025, para 34; to be implemented by 31 Mar 2026 (para 5)",
+          "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12901&Mode=0"
+        }
+      ]
+    },
+    "ombudsman_wait_days": {
+      "unit": "days",
+      "periods": [
+        {
+          "value": "30",
+          "from": "2026-07-01",
+          "to": null,
+          "source": "RBI FAQ on the Reserve Bank - Integrated Ombudsman Scheme, 2026; in force from 1 Jul 2026",
+          "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153"
+        }
+      ]
+    },
+    "ombudsman_filing_days": {
+      "unit": "days",
+      "periods": [
+        {
+          "value": "90",
+          "from": "2026-07-01",
+          "to": null,
+          "source": "RBI FAQ on the Reserve Bank - Integrated Ombudsman Scheme, 2026; in force from 1 Jul 2026",
+          "url": "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153"
+        }
+      ]
+    }
+  }
+}

@@ -18,14 +18,14 @@ logger = logging.getLogger(__name__)
 
 def main() -> int:
     """Generate and save both explanations; keep any that fail unchanged."""
-    settings = config.get_settings()
+    settings = config.owner_settings()
     config.setup_logging(settings.log_level)
     corpus, saved, failures = load_corpus(), llm.load_saved(), 0
     golden = load_case(config.GOLDEN_PATH)
     person = golden.loan.demand.demanded_from
     for flag in (False, True):
         case = golden.with_co_borrower(person, flag)
-        facts = llm.build_facts(case, engine.run_case(case, settings.bank_rate))
+        facts = llm.build_facts(case, engine.run_case(case))
         try:
             result = llm.generate_explanation(facts, settings, corpus)
         except llm.LLMError as exc:

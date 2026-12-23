@@ -11,7 +11,6 @@ requests
 # Data science
 pandas
 rapidfuzz
-rank-bm25
 
 # Documents
 python-docx

@@ -11,7 +11,7 @@ from backend.corpus import load_corpus
 from backend.schemas import load_case
 
 RATE = Decimal("5.75")
-SETTINGS = config.Settings(gemini_api_key="x", gemini_model="m1", gemini_fallback_model="m2")
+SETTINGS = config.Settings(gemini_api_key="x", live_ai_enabled=True, gemini_model="m1", gemini_fallback_model="m2")
 
 
 @pytest.fixture
@@ -47,6 +47,8 @@ def test_numbers_must_come_from_facts(text, ok):
     ("Liability is ₹0 from own assets, capped at the estate.", True),
     ("Liability is ₹0.", False),
     ("The fee is void.", False),
+    ("Please avoid calls during bereavement.", True),
+    ("This is not a legal notice.", False),
     ("The fee of ₹0.50 is not leviable.", True),
 ])
 def test_wording_rules(text, ok):
@@ -152,6 +154,9 @@ def test_good_polish_is_used(monkeypatch, corpus):
     ("Pay 0.50 now.", "Pay 0.50 now.", True),
     ("Submitted on 01 Nov 2026.", "Submitted on 10 Nov 2026.", False),
     ("Pay ₹100.", "Pay ₹1000.", False),
+    ("₹12,000 is not leviable.", "₹12,000 is leviable.", False),
+    ("It is payable only from the estate.", "It is payable from the estate.", False),
+    ("Pay ₹12,000 to A and ₹1,68,000 to B.", "Pay ₹1,68,000 to A and ₹12,000 to B.", False),
 ])
 def test_same_content_ignores_only_leading_zeroes(before, after, ok):
     assert llm._same_content(before, after) is ok
@@ -159,7 +164,38 @@ def test_same_content_ignores_only_leading_zeroes(before, after, ok):
 
 def test_polish_rejection_is_logged(caplog):
     llm._same_content("The bank owes ₹3,993.", "The bank owes ₹4,000.")
-    assert "lost ['3993'], added ['4000']" in caplog.text
+    assert "lost ['3993'], added ['4000'], or the order changed" in caplog.text
+
+
+def test_locked_paragraphs_never_reach_the_model(heir, corpus, monkeypatch):
+    client = use_fake(monkeypatch, {"m1": []})
+    seen = []
+
+    def fake(model, contents, config):
+        seen.append(contents)
+        sent = json.loads(contents.split("PARAGRAPHS (JSON):\n")[1])
+        return type("Reply", (), {"text": json.dumps({"paragraphs": [p + " Thank you." for p in sent]})})()
+
+    client.generate_content = fake
+    for letter in drafts.build_letters(*heir, corpus):
+        polished = llm.polish_paragraphs(letter.paragraphs, SETTINGS, corpus, letter.locked)
+        assert all(new == old for old, new in zip(letter.paragraphs, polished) if old in letter.locked)
+    assert len(seen) == 3  # the affidavit is not sent at all
+    assert not any("leviable" in s.split("PARAGRAPHS")[1] or "ABCPD4821K" in s for s in seen)
+
+
+def test_one_bad_paragraph_does_not_lose_the_good_ones(monkeypatch, corpus):
+    use_fake(monkeypatch, {"m1": [{"paragraphs": ["Kindly reply in writing.", "It is leviable."]}]})
+    result = llm.polish_paragraphs(["Please reply in writing.", "It is not leviable."], SETTINGS, corpus)
+    assert result == ["Kindly reply in writing.", "It is not leviable."]
+
+
+def test_every_legal_result_is_locked(setup, corpus):
+    case, outcome, *_ = setup
+    for letter in drafts.build_letters(case, outcome, corpus):
+        for paragraph in letter.paragraphs:
+            if any(w in paragraph for w in ("leviable", "liability", "unlawful", "Compensation", "Ombudsman", "unfair")):
+                assert paragraph in letter.locked, paragraph
 
 
 # Letters
@@ -201,6 +237,33 @@ def test_bank_letter_without_completion_date(heir, corpus):
     text = drafts.letter_text(bank)
     assert "was submitted for settlement." in text
     assert "compensation" not in text and "None" not in text
+
+
+def test_lender_letter_asks_for_no_calls_during_bereavement(heir, corpus):
+    from datetime import date, time
+
+    case, _ = heir
+    event = case.loan.recovery_events[0].model_copy(update={"on": date(2027, 1, 10), "at": time(12, 0)})
+    deceased = case.deceased.model_copy(update={"date_of_death": date(2027, 1, 5)})
+    loan = case.loan.model_copy(update={"recovery_events": [event]})
+    case = case.model_copy(update={"loan": loan, "deceased": deceased})
+    lender = next(x for x in drafts.build_letters(case, engine.run_case(case, RATE), corpus) if x.key == "lender")
+    paragraph = next(p for p in lender.paragraphs if "bereavement" in p)
+    assert "10 Jan 2027" in paragraph and "write to me instead" in paragraph and paragraph in lender.locked
+    assert any("Third Amendment Directions, 2026" in r for r in lender.references)
+
+
+def test_one_letter_per_bank(heir, corpus):
+    case, _ = heir
+    second = case.accounts[0].model_copy(update={"account_id": "C", "bank_name": "Second Bank", "amount": 100_000})
+    third = second.model_copy(update={"account_id": "D"})
+    case = case.model_copy(update={"accounts": [*case.accounts, second, third]})
+    letters = [x for x in drafts.build_letters(case, engine.run_case(case, RATE), corpus) if x.key.startswith("bank")]
+    assert [x.key for x in letters] == ["bank", "bank_2"]
+    first, other = map(drafts.letter_text, letters)
+    assert "Bharat Commercial Bank" in first and "Second Bank" not in first and "account A of ₹11,50,000" in first
+    assert "accounts C, D" in other and "account A " not in other and "these claims" in other
+    assert letters[1].label == "Bank grievance: Second Bank"
 
 
 def test_lender_letter_is_in_the_first_person(setup, corpus):
@@ -245,3 +308,13 @@ def test_docx_is_valid_and_has_clean_properties(heir, corpus):
                 pack.read(n).decode("utf-8", "ignore") for n in pack.namelist() if n.endswith((".xml", ".rels"))
             ).lower()
         assert "python-docx" not in everything and "gemini" not in everything and "claude" not in everything
+
+
+def test_live_explanation_that_drops_at_least_is_not_used(monkeypatch):
+    case = load_case(config.GOLDEN_PATH)
+    outcome = engine.run_case(case)
+    for words, source in (("For the delay, the bank owes ₹3,993.", "saved"),
+                          ("For the delay, the bank owes at least ₹3,993.", "gemini")):
+        monkeypatch.setattr(llm, "generate_explanation",
+                            lambda *a, words=words: llm.Explanation(english=words, hindi="", source="gemini"))
+        assert llm.explain(case, outcome, SETTINGS, load_corpus(), live=True).source == source

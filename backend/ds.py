@@ -8,9 +8,8 @@ from pathlib import Path
 import pandas as pd
 from rapidfuzz import fuzz
 
-from backend.config import (
-    COMPENSATION_MARGIN, LOCKER_PENALTY_PER_DAY, NAME_MATCH_THRESHOLD, OMBUDSMAN_WAIT_DAYS, SETTLEMENT_DAYS,
-)
+from backend.config import NAME_MATCH_THRESHOLD
+from backend.dated_values import legal, legal_int, starts
 from backend.schemas import IdentityResult
 
 logger = logging.getLogger(__name__)
@@ -77,7 +76,9 @@ def check_identity(
     score = name_score(name_a, name_b)
     pan_match = bool(pan_a) and pan_a.strip().upper() == pan_b.strip().upper()
     dob_match = dob_a == dob_b
-    if not (pan_match and dob_match):
+    if not pan_b.strip():  # not checked yet: nobody should act on it, but it is not a mismatch
+        verdict = NEEDS_REVIEW
+    elif not (pan_match and dob_match):
         verdict = IMPERSONATION
     elif score == 100.0 and normalise_name(name_a) == normalise_name(name_b):
         verdict = EXACT_MATCH  # a score of 100 alone can also mean an omitted middle name
@@ -122,36 +123,39 @@ def _optional_date(value: str) -> date | None:
     return date.fromisoformat(value) if value else None
 
 
-def _pi_row(row: pd.Series, as_of: date, bank_rate: Decimal) -> pd.Series:
+def _pi_row(row: pd.Series, as_of: date, bank_rate: Decimal | None) -> pd.Series:
     """Days overdue, compensation and Ombudsman date for one claim.
 
     For lockers, `settled_on` is the date the inventory appointment was communicated.
     """
     end = _optional_date(row["settled_on"]) or as_of
-    due = date.fromisoformat(row["docs_complete_on"]) + timedelta(days=SETTLEMENT_DAYS)
+    received = date.fromisoformat(row["docs_complete_on"])
+    due = received + timedelta(days=legal_int("settlement_days", received))
     days = max(0, (end - due).days)
     attributable = row["delay_attributable_to_bank"] == "true"
     if not attributable or days == 0:
         owed = Decimal(0)
     elif row["claim_type"] == "locker":
-        owed = Decimal(days * LOCKER_PENALTY_PER_DAY)
+        owed = Decimal(days * legal_int("locker_penalty_per_day", received))
     elif row["claim_type"] == "deposit":
-        owed = Decimal(row["amount_inr"]) * (bank_rate + COMPENSATION_MARGIN) / 100 * days / 365
+        rate = (bank_rate or legal("bank_rate", received)) + legal("compensation_margin", received)
+        owed = Decimal(row["amount_inr"]) * rate / 100 * days / 365
     else:
         raise ValueError(f"unknown claim type {row['claim_type']!r}")
     grievance = _optional_date(row["grievance_on"])
+    wait = legal_int("ombudsman_wait_days", max(grievance, starts("ombudsman_wait_days"))) if grievance else 0
     return pd.Series({
         "days_overdue": days,
         "compensation_inr": int(owed.quantize(Decimal("1"), ROUND_HALF_UP)),
-        "ombudsman_eligible_on": grievance + timedelta(days=OMBUDSMAN_WAIT_DAYS) if grievance else None,
+        "ombudsman_eligible_on": grievance + timedelta(days=wait) if grievance else None,
         "breached": attributable and days > 0,
     })
 
 
-def summarize_pi_exposure(csv_path: Path, as_of: date, bank_rate: Decimal) -> tuple[pd.DataFrame, dict]:
+def summarize_pi_exposure(csv_path: Path, as_of: date, bank_rate: Decimal | None = None) -> tuple[pd.DataFrame, dict]:
     """Institution view: exposure per claim, riskiest first, plus totals.
 
-    One Bank Rate is used for every claim, so all claims should have been completed under it.
+    Each claim uses the Bank Rate on the date its documents were complete, unless `bank_rate` is given.
     A breach is an overdue claim whose delay is attributable to the bank.
     """
     try:
